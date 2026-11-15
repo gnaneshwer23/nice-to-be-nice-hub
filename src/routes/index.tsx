@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Btn, DONATE, DonateBand, Shell } from "@/components/site";
+import { Btn, DONATE, Shell } from "@/components/site";
 
 const A = (f: string) => `/site-assets/${f}`;
 
