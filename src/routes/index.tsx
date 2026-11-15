@@ -191,8 +191,8 @@ function Home() {
       {/* Testimonials */}
       <section className="mx-auto max-w-5xl px-6 py-28 text-center">
         <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">In their words</p>
-        <blockquote className="mt-8 font-display text-2xl leading-snug md:text-4xl">“{quotes[qi].q}”</blockquote>
-        <p className="mt-6 text-muted-foreground">— {quotes[qi].who}</p>
+        <blockquote className="mt-8 font-display text-2xl leading-snug md:text-4xl">“{quotes[qi]!.q}”</blockquote>
+        <p className="mt-6 text-muted-foreground">— {quotes[qi]!.who}</p>
         <div className="mt-8 flex justify-center gap-3">
           {quotes.map((_, i) => (
             <button key={i} aria-label={`Quote ${i + 1}`} onClick={() => setQi(i)}
@@ -231,7 +231,7 @@ function Home() {
         <div className="mt-10 overflow-hidden">
           <div className="animate-marquee flex w-max items-center gap-16">
             {[...supporters, ...supporters].map(([f, n], i) => (
-              <img key={i} src={A(f)} alt={n} className="h-14 w-auto object-contain opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0" />
+              <img key={i} src={A(f!)} alt={n} className="h-14 w-auto object-contain opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0" />
             ))}
           </div>
         </div>
