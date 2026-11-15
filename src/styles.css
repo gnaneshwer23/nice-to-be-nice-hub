@@ -153,3 +153,102 @@
     color: var(--color-foreground);
   }
 }
+
+/* site-import tokens: begin (generated; re-import replaces this block) */
+/* Imported clone roles use prefixed Tailwind utilities
+   (bg-site-import-primary, text-site-import-foreground, …); edit the
+   --site-import-* variables to restyle the clone. Unprefixed roles theme new UI. */
+:root {
+  --background: oklch(1 0 0);
+  --site-import-background: oklch(1 0 0);
+  --foreground: oklch(0.4604 0 0);
+  --site-import-foreground: oklch(0.4604 0 0);
+  --primary: oklch(0.37445 0.15762 274.01);
+  --site-import-primary: oklch(0.37445 0.15762 274.01);
+  --primary-foreground: oklch(0.985 0 0);
+  --site-import-primary-foreground: oklch(0.985 0 0);
+  --accent: oklch(0.67397 0.13729 133.03);
+  --site-import-accent: oklch(0.67397 0.13729 133.03);
+  --border: oklch(0 0 0);
+  --site-import-border: oklch(0 0 0);
+  --muted-foreground: oklch(0.42728 0.01575 266.54);
+  --site-import-muted-foreground: oklch(0.42728 0.01575 266.54);
+  --card: oklch(0.97267 0.00171 247.84 / 0.31);
+  --site-import-card: oklch(0.97267 0.00171 247.84 / 0.31);
+  --muted: oklch(0.97617 0.01059 112.37);
+  --site-import-muted: oklch(0.97617 0.01059 112.37);
+}
+/* Design tokens captured from the imported site, registered as Tailwind
+   utilities (bg-<name>, text-<name>, font-<name>). var() values live in
+   the imported stylesheet's :root. */
+@theme inline {
+  --font-sans: Karla, sans-serif;
+  --font-heading: Rubik, sans-serif;
+  --color-site-import-background: var(--site-import-background);
+  --color-site-import-foreground: var(--site-import-foreground);
+  --color-site-import-primary: var(--site-import-primary);
+  --color-site-import-primary-foreground: var(--site-import-primary-foreground);
+  --color-site-import-accent: var(--site-import-accent);
+  --color-site-import-border: var(--site-import-border);
+  --color-site-import-muted-foreground: var(--site-import-muted-foreground);
+  --color-site-import-card: var(--site-import-card);
+  --color-site-import-muted: var(--site-import-muted);
+  --color-ast-bg-style-guide: var(--ast-bg-style-guide);
+  --color-ast-border-color: var(--ast-border-color);
+  --color-ast-code-block-background: var(--ast-code-block-background);
+  --color-ast-comment-inputs-background: var(--ast-comment-inputs-background);
+  --color-ast-gallery-block-color: var(--ast-gallery-block-color);
+  --color-ast-global-color-0: var(--ast-global-color-0);
+  --color-ast-global-color-1: var(--ast-global-color-1);
+  --color-ast-global-color-2: var(--ast-global-color-2);
+  --color-ast-global-color-3: var(--ast-global-color-3);
+  --color-ast-global-color-4: var(--ast-global-color-4);
+  --color-ast-global-color-5: var(--ast-global-color-5);
+  --color-ast-global-color-6: var(--ast-global-color-6);
+  --color-ast-global-color-7: var(--ast-global-color-7);
+  --color-ast-global-color-8: var(--ast-global-color-8);
+  --color-ast-global-color-alternate-background: var(--ast-global-color-alternate-background);
+  --color-ast-global-color-primary: var(--ast-global-color-primary);
+  --color-ast-global-color-secondary: var(--ast-global-color-secondary);
+  --color-ast-global-color-subtle-background: var(--ast-global-color-subtle-background);
+  --color-ast-global-dark-bg-style: var(--ast-global-dark-bg-style);
+  --color-ast-global-dark-lfs: var(--ast-global-dark-lfs);
+  --color-ast-lifter-hover-bg: var(--ast-lifter-hover-bg);
+  --color-ast-search-border-color: var(--ast-search-border-color);
+  --color-ast-title-layout-bg: var(--ast-title-layout-bg);
+  --color-ast-wc-container-head-bg-color: var(--ast-wc-container-head-bg-color);
+  --color-ast-widget-bg-color: var(--ast-widget-bg-color);
+  --color-e-global-color-astglobalcolor0: var(--e-global-color-astglobalcolor0);
+  --color-e-global-color-astglobalcolor1: var(--e-global-color-astglobalcolor1);
+  --color-e-global-color-astglobalcolor2: var(--e-global-color-astglobalcolor2);
+  --color-e-global-color-astglobalcolor3: var(--e-global-color-astglobalcolor3);
+  --color-e-global-color-astglobalcolor4: var(--e-global-color-astglobalcolor4);
+  --color-e-global-color-astglobalcolor5: var(--e-global-color-astglobalcolor5);
+  --color-e-global-color-astglobalcolor6: var(--e-global-color-astglobalcolor6);
+  --color-e-global-color-astglobalcolor7: var(--e-global-color-astglobalcolor7);
+  --color-e-global-color-astglobalcolor8: var(--e-global-color-astglobalcolor8);
+  --color-srfm-color-input-label: var(--srfm-color-input-label);
+  --color-swiper-theme-color: var(--swiper-theme-color);
+  --color-wp--preset--color--ast-global-color-0: var(--wp--preset--color--ast-global-color-0);
+  --color-wp--preset--color--ast-global-color-1: var(--wp--preset--color--ast-global-color-1);
+  --color-wp--preset--color--ast-global-color-2: var(--wp--preset--color--ast-global-color-2);
+  --color-wp--preset--color--ast-global-color-3: var(--wp--preset--color--ast-global-color-3);
+  --color-wp--preset--color--ast-global-color-4: var(--wp--preset--color--ast-global-color-4);
+  --color-wp--preset--color--ast-global-color-5: var(--wp--preset--color--ast-global-color-5);
+  --color-wp--preset--color--ast-global-color-6: var(--wp--preset--color--ast-global-color-6);
+  --color-wp--preset--color--ast-global-color-7: var(--wp--preset--color--ast-global-color-7);
+  --color-wp--preset--color--ast-global-color-8: var(--wp--preset--color--ast-global-color-8);
+  --color-wp--preset--color--black: var(--wp--preset--color--black);
+  --color-wp--preset--color--cyan-bluish-gray: var(--wp--preset--color--cyan-bluish-gray);
+  --color-wp--preset--color--light-green-cyan: var(--wp--preset--color--light-green-cyan);
+  --color-wp--preset--color--luminous-vivid-amber: var(--wp--preset--color--luminous-vivid-amber);
+  --color-wp--preset--color--luminous-vivid-orange: var(--wp--preset--color--luminous-vivid-orange);
+  --color-wp--preset--color--pale-cyan-blue: var(--wp--preset--color--pale-cyan-blue);
+  --color-wp--preset--color--pale-pink: var(--wp--preset--color--pale-pink);
+  --color-wp--preset--color--vivid-cyan-blue: var(--wp--preset--color--vivid-cyan-blue);
+  --color-wp--preset--color--vivid-green-cyan: var(--wp--preset--color--vivid-green-cyan);
+  --color-wp--preset--color--vivid-purple: var(--wp--preset--color--vivid-purple);
+  --color-wp--preset--color--vivid-red: var(--wp--preset--color--vivid-red);
+  --color-wp--preset--color--white: var(--wp--preset--color--white);
+}
+/* site-import tokens: end */
