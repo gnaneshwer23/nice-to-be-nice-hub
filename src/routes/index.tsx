@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { Btn, DONATE, Shell } from "@/components/site";
 
-const DONATE = "https://www.gofundme.com/f/the-children-at-badumeh-school-the-gambia";
 const A = (f: string) => `/site-assets/${f}`;
 
 export const Route = createFileRoute("/")({
@@ -55,60 +55,10 @@ const supporters = [
   ["0f92f1d99b70e4f8.png", "Saxonis"],
 ];
 
-const socials = [
-  ["Facebook", "https://www.facebook.com/nicetoBnice"], ["Instagram", "https://www.instagram.com/nice2bniceltd/"],
-  ["TikTok", "https://www.tiktok.com/@nicetobenice_uk"], ["YouTube", "https://www.youtube.com/@Nicetobenice"],
-  ["LinkedIn", "https://www.linkedin.com/company/nicetobenice/"],
-];
-
-const nav = [["Our work", "#work"], ["Impact", "#impact"], ["Stories", "#stories"], ["Get involved", "#involved"]];
-
-function Btn({ href, children, variant = "solid" }: { href: string; children: React.ReactNode; variant?: "solid" | "ghost" | "light" }) {
-  const v = {
-    solid: "bg-accent text-accent-foreground hover:bg-sun",
-    ghost: "border border-ink-foreground/40 text-ink-foreground hover:bg-ink-foreground/10",
-    light: "bg-primary text-primary-foreground hover:bg-ink",
-  }[variant];
-  const ext = href.startsWith("http");
-  return (
-    <a href={href} target={ext ? "_blank" : undefined} rel={ext ? "noreferrer" : undefined}
-      className={`inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold tracking-wide transition-colors ${v}`}>
-      {children}
-    </a>
-  );
-}
-
 function Home() {
-  const [open, setOpen] = useState(false);
   const [qi, setQi] = useState(0);
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="flag-stripe h-1.5" />
-      <header className="absolute inset-x-0 top-1.5 z-30">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
-          <a href="#" className="font-display text-2xl font-bold text-ink-foreground">
-            Nice <em className="font-medium text-sun">to be</em> Nice
-          </a>
-          <nav className="hidden items-center gap-8 md:flex">
-            {nav.map(([l, h]) => (
-              <a key={h} href={h} className="text-sm font-medium text-ink-foreground/85 hover:text-sun">{l}</a>
-            ))}
-            <Btn href={DONATE}>Donate</Btn>
-          </nav>
-          <button aria-expanded={open} aria-label="Menu" onClick={() => setOpen(!open)}
-            className="rounded-full border border-ink-foreground/40 px-4 py-2 text-sm text-ink-foreground md:hidden">
-            {open ? "Close" : "Menu"}
-          </button>
-        </div>
-        {open && (
-          <div className="mx-4 rounded-2xl bg-card p-6 shadow-soft md:hidden">
-            {nav.map(([l, h]) => (
-              <a key={h} href={h} onClick={() => setOpen(false)} className="block py-3 font-display text-xl">{l}</a>
-            ))}
-            <div className="pt-4"><Btn href={DONATE}>Donate now</Btn></div>
-          </div>
-        )}
-      </header>
+    <Shell>
 
       {/* Hero */}
       <section className="relative flex min-h-[92vh] items-end overflow-hidden">
@@ -124,7 +74,7 @@ function Home() {
           </p>
           <div className="animate-rise mt-10 flex flex-wrap gap-4">
             <Btn href={DONATE}>Donate now →</Btn>
-            <Btn href="#work" variant="ghost">See our work</Btn>
+            <Btn href="/news" variant="ghost">See our work</Btn>
           </div>
         </div>
       </section>
@@ -211,7 +161,7 @@ function Home() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Btn href={DONATE}>Donate now →</Btn>
-              <Btn href="https://www.facebook.com/nicetoBnice" variant="ghost">Get in touch</Btn>
+              <Btn href="/contact" variant="ghost">Get in touch</Btn>
             </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -237,20 +187,6 @@ function Home() {
         </div>
       </section>
 
-      <footer className="bg-ink text-ink-foreground">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-start justify-between gap-10 px-6 py-16">
-          <div>
-            <div className="font-display text-3xl font-bold">Nice <em className="font-medium text-sun">to be</em> Nice</div>
-            <p className="mt-3 max-w-xs text-sm text-ink-foreground/70">Supporting education in The Gambia. Registered with the Charity Commission for England & Wales, no. 1213147.</p>
-          </div>
-          <div className="flex flex-wrap gap-6 text-sm">
-            {socials.map(([n, h]) => (
-              <a key={n} href={h} target="_blank" rel="noreferrer" className="text-ink-foreground/80 hover:text-sun">{n}</a>
-            ))}
-          </div>
-        </div>
-        <div className="flag-stripe h-1.5" />
-      </footer>
-    </div>
+    </Shell>
   );
 }
