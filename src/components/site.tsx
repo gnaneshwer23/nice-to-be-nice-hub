@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
+import logo from "@/assets/nice-to-be-nice-logo.jpg.asset.json";
 
 export const DONATE = "https://www.gofundme.com/f/the-children-at-badumeh-school-the-gambia";
 export const EMAIL = "hello@nicetobenice.org.uk";
@@ -34,8 +35,8 @@ export function Header() {
       <div className="flag-stripe h-1.5" />
       <header className="absolute inset-x-0 top-1.5 z-30">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
-          <Link to="/" className="font-display text-2xl font-bold text-ink-foreground">
-            Nice <em className="font-medium text-sun">to be</em> Nice
+          <Link to="/" aria-label="Nice to be Nice — home" className="rounded-2xl bg-card p-1.5 shadow-soft">
+            <img src={logo.url} alt="Nice to be Nice" className="h-16 w-16 rounded-xl object-contain md:h-20 md:w-20" />
           </Link>
           <nav className="hidden items-center gap-7 md:flex">
             {nav.map((n) => (
