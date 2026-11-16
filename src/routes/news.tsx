@@ -7,7 +7,7 @@ export const Route = createFileRoute("/news")({
 });
 
 const posts = [
-  { img: "/img/ourtrustees.jpg", tag: "Announcement", t: "Nice to be Nice achieves UK charity status", d: "A new phase of our story. To place our future legacy on a more formal standing, we applied to become a registered charity — and we're delighted to say we were successful." },
+  { img: "/site-assets/9e6dc03793297614.webp", tag: "Announcement", t: "Nice to be Nice achieves UK charity status", d: "A new phase of our story. To place our future legacy on a more formal standing, we applied to become a registered charity — and we're delighted to say we were successful." },
   { img: "/site-assets/f2640892b8a86d55.webp", tag: "Safeguarding", t: "St Paul's security & safeguarding update", d: "Missing gates, stolen toilet doors and unsecured boundaries put pupils and property at risk. Here's how we're fixing it." },
   { img: "/img/kids_with_supplies.jpg", tag: "Education", t: "Expanding minds – our school library", d: "We transformed the St Paul's storeroom into a working library with hundreds of books, including a full set of Maths curriculum books from Brompton Academy." },
   { img: "/site-assets/fe74cfc06460be3e.webp", tag: "Security", t: "Keeping students safe", d: "New toilet doors and padlocks, strengthened front and rear gates, and reinforced perimeter walls to protect pupils and school property." },

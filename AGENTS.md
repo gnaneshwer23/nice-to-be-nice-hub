@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Shared site chrome (Header, Footer, Btn, PageHero, DonateBand, meta helper) lives in src/components/site.tsx; each page is its own route file using Shell — keeps nav and footer consistent across pages.

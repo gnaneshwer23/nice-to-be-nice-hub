@@ -27,7 +27,7 @@ const groups: { title: string; people: P[] }[] = [
 function Team() {
   return (
     <Shell>
-      <PageHero eyebrow="Our team" title={<>The people who make it <em className="font-medium text-sun">happen.</em></>} img="/img/ourGambianteam.jpg" />
+      <PageHero eyebrow="Our team" title={<>The people who make it <em className="font-medium text-sun">happen.</em></>} img="/site-assets/f2640892b8a86d55.webp" />
       {groups.map((g, gi) => (
         <section key={g.title} className={gi % 2 ? "bg-secondary py-20" : "py-20"}>
           <div className="mx-auto max-w-7xl px-6">

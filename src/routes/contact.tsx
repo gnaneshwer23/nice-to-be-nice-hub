@@ -27,7 +27,7 @@ function Contact() {
   }
   return (
     <Shell>
-      <PageHero eyebrow="Contact us" title={<>We'd love to <em className="font-medium text-sun">hear from you.</em></>} img="/img/ourukteam.jpg" />
+      <PageHero eyebrow="Contact us" title={<>We'd love to <em className="font-medium text-sun">hear from you.</em></>} img="/img/IMG_1142-1-2048x1536.jpeg" />
       <section className="mx-auto grid max-w-7xl gap-16 px-6 py-24 lg:grid-cols-[1.3fr_1fr]">
         <form onSubmit={submit} noValidate className="rounded-3xl bg-card p-8 shadow-soft md:p-10">
           <h2 className="text-3xl font-bold">Get in contact</h2>
