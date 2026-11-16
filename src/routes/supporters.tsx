@@ -16,7 +16,7 @@ const partners = [
 ];
 const sponsors = [
   ["/site-assets/dd7c906078460b36.png", "Evolve"], ["/site-assets/39555dc45fdbc8a4.png", "EKS Office Equipment"],
-  ["/site-assets/c653eb699e96e21b.jpg", "Dre's Kitchen"], ["/site-assets/0f92f1d99b70e4f8.png", "Saxonis"],
+  ["/site-assets/c653eb699e96e21b.jpg", "Dre's Kitchen"],
 ];
 
 function Supporters() {

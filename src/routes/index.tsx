@@ -52,7 +52,6 @@ const supporters = [
   ["58dfeaf8a4568198.jpg", "Chatham Grammar School"], ["c76e9c62fd90952c.png", "Brompton Academy"],
   ["3357a945d816880a.png", "ADM Computing"], ["dd7c906078460b36.png", "Evolve"],
   ["39555dc45fdbc8a4.png", "EKS Office Equipment"], ["c653eb699e96e21b.jpg", "Dre's Kitchen"],
-  ["0f92f1d99b70e4f8.png", "Saxonis"],
 ];
 
 function Home() {
@@ -67,7 +66,7 @@ function Home() {
         <div className="relative mx-auto w-full max-w-7xl px-6 pb-20 pt-40">
           <p className="animate-rise mb-5 text-xs font-bold uppercase tracking-[0.3em] text-sun">Registered charity 1213147</p>
           <h1 className="animate-rise max-w-4xl text-5xl font-bold leading-[1.02] text-ink-foreground md:text-7xl lg:text-8xl">
-            Every child deserves a <em className="font-medium text-sun">classroom</em> to dream in.
+            Education Unlocks <em className="font-medium text-sun">Success</em>
           </h1>
           <p className="animate-rise mt-7 max-w-xl text-lg text-ink-foreground/85">
             We support education in The Gambia — building classrooms, sponsoring students and serving school meals. Every small act of kindness creates a ripple.
@@ -97,7 +96,7 @@ function Home() {
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">Who we are</p>
           <h2 className="mt-4 text-4xl font-bold leading-tight md:text-6xl">It's nice to be nice.</h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            For over 11 years we've partnered with schools and communities across The Gambia to provide classrooms, teacher training, equipment, electricity and meals. We are a non-religious organisation committed to kindness, fairness and lasting impact.
+            For over 13 years we've partnered with schools and communities across The Gambia to provide classrooms, teacher training, equipment, electricity and meals. We are a non-religious organisation committed to kindness, fairness and lasting impact.
           </p>
           <ul className="mt-10 grid gap-3">
             {achievements.map((a) => (

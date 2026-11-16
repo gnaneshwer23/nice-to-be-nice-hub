@@ -39,7 +39,7 @@ function About() {
           </p>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">We are a non-religious organisation committed to kindness, fairness and lasting impact.</p>
         </div>
-        <img src="/img/IMG_1142-1-2048x1536.jpeg" alt="Pupils in The Gambia" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft" />
+        <img src="/site-assets/fe74cfc06460be3e.webp" alt="Happy pupils in their new classroom" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft" />
       </section>
 
       <section className="bg-secondary py-24">
