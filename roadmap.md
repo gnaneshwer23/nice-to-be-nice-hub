@@ -1,9 +1,9 @@
 # Roadmap
 
-## In progress
-- [ ] Replace the testimonial carousel with the original three beneficiary portraits and quotes, including Victal Bass's updated role and school.
-- [ ] Embed the requested Nice to be Nice trailer on the home page.
-- [ ] Replace the dark site bands with a brighter green, yellow and white palette and verify desktop and mobile layouts.
+## Completed
+- [x] Replaced the testimonial carousel with the original three beneficiary portraits and quotes, including Victal Bass's updated role and school.
+- [x] Embedded the requested Nice to be Nice trailer on the home page and verified playback.
+- [x] Replaced the dark site bands with a brighter green, yellow and white palette and verified desktop and mobile layouts.
 
 ## Open
 - [ ] Shopify setup is paused after the user skipped the store setup choice; no store has been created or connected.
