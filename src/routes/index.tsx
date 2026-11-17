@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 import { Btn, DONATE, Shell } from "@/components/site";
+import peterMendy from "@/assets/peter-mendy.png.asset.json";
 
 const A = (f: string) => `/site-assets/${f}`;
 
@@ -41,10 +41,25 @@ const stories = [
   { img: "084bf2b4500ff4ad.webp", tag: "Technology", t: "Laptops that change futures", d: "Computers and supplies giving pupils the chance to gain life-changing digital skills." },
 ];
 
-const quotes = [
-  { q: "They have allowed us to greatly increase pupil numbers by providing food for school meals, uniforms, books, sports equipment and building upgrades. I cannot thank them enough.", who: "Headmaster, Kwinella School, Jarrasoma" },
-  { q: "Thank you for generously donating another 10 laptops. This gives our students the opportunity to acquire life-changing skills.", who: "Headmaster, St Paul's School, Sanyang" },
-  { q: "They have delivered many projects at our school — electricity, water, security, equipment and a brand new classroom. May their work continue.", who: "Chair, St Paul's School Management Committee" },
+const testimonials = [
+  {
+    name: "Victal Bass",
+    role: "Headmaster, St Paul’s Lower and Middle Basic School, Sanyang",
+    img: "/img/victalbass_mugshot.png",
+    quote: "On behalf of the Catholic Education Secretariat, the community, the students of St Paul’s as well as the teachers and myself as Headmaster, I wish to thank Nice to be Nice for generously donating another 10 laptops. This gives our students the opportunity to acquire life-changing skills.",
+  },
+  {
+    name: "Sering Cham",
+    role: "Headmaster at Kwinella School, Jarrasoma",
+    img: "/img/MrChamMugshort.png",
+    quote: "Nice to be Nice have supported the last three schools where I have been the Headmaster since 2014. They have allowed us to greatly increase pupil numbers by providing food for school meals, school uniforms, school materials, books, sports equipment and funding for projects including school building upgrades. I cannot thank them enough for the impact their work has on improving life chances of Gambian children.",
+  },
+  {
+    name: "Peter Mendy",
+    role: "Chair of the St Paul's School Management Committee",
+    img: peterMendy.url,
+    quote: "We cannot thank Nice to Be Nice enough for their longstanding and ongoing support of St Paul’s. They have delivered many projects at our school including connection of electricity, upgrading water supplies, improving security, provision of much equipment & materials as well as a brand new classroom. May their work continue by the grace of God.",
+  },
 ];
 
 const supporters = [
@@ -55,10 +70,8 @@ const supporters = [
 ];
 
 function Home() {
-  const [qi, setQi] = useState(0);
   return (
     <Shell>
-
       {/* Hero */}
       <section className="relative flex min-h-[92vh] items-end overflow-hidden">
         <img src={A("9e6dc03793297614.webp")} alt="Gambian school children in uniform" className="absolute inset-0 h-full w-full object-cover" />
@@ -79,12 +92,12 @@ function Home() {
       </section>
 
       {/* Stats */}
-      <section id="impact" className="bg-ink text-ink-foreground">
+      <section id="impact" className="bg-sun text-foreground">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 px-6 py-16 md:grid-cols-4">
           {stats.map((s) => (
-            <div key={s.l} className="border-l border-ink-foreground/15 pl-6">
-              <div className="font-display text-4xl font-bold text-sun md:text-5xl">{s.n}</div>
-              <div className="mt-2 text-sm text-ink-foreground/70">{s.l}</div>
+            <div key={s.l} className="border-l border-foreground/20 pl-6">
+              <div className="font-display text-4xl font-bold text-primary md:text-5xl">{s.n}</div>
+              <div className="mt-2 text-sm font-medium text-foreground/75">{s.l}</div>
             </div>
           ))}
         </div>
@@ -137,16 +150,47 @@ function Home() {
         </div>
       </section>
 
+      {/* Video */}
+      <section className="bg-sun py-24">
+        <div className="mx-auto max-w-5xl px-6 text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">Our charity in action</p>
+          <h2 className="mt-4 text-4xl font-bold leading-tight md:text-6xl">See the difference you make.</h2>
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-foreground/75">Watch our trailer and meet some of the children, schools and communities at the heart of Nice to be Nice.</p>
+          <div className="mt-10 overflow-hidden rounded-3xl bg-card p-2 shadow-soft md:p-3">
+            <div className="aspect-video overflow-hidden rounded-2xl">
+              <iframe
+                className="h-full w-full"
+                src="https://www.youtube-nocookie.com/embed/xOPexs82p6k"
+                title="Nice to be Nice - Trailer"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Testimonials */}
-      <section className="mx-auto max-w-5xl px-6 py-28 text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">In their words</p>
-        <blockquote className="mt-8 font-display text-2xl leading-snug md:text-4xl">“{quotes[qi]!.q}”</blockquote>
-        <p className="mt-6 text-muted-foreground">— {quotes[qi]!.who}</p>
-        <div className="mt-8 flex justify-center gap-3">
-          {quotes.map((_, i) => (
-            <button key={i} aria-label={`Quote ${i + 1}`} onClick={() => setQi(i)}
-              className={`h-2.5 rounded-full transition-all ${i === qi ? "w-10 bg-primary" : "w-2.5 bg-border"}`} />
-          ))}
+      <section className="py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">In their words</p>
+            <h2 className="mt-4 text-4xl font-bold leading-tight md:text-6xl">What our beneficiaries say.</h2>
+          </div>
+          <div className="mt-14 grid gap-8 lg:grid-cols-3">
+            {testimonials.map((t) => (
+              <figure key={t.name} className="flex h-full flex-col rounded-3xl border border-border bg-card p-8 text-center shadow-soft">
+                <img src={t.img} alt={t.name} loading="lazy" className="mx-auto h-28 w-28 rounded-full border-4 border-secondary bg-secondary object-cover" />
+                <figcaption className="mt-5">
+                  <div className="font-display text-2xl font-bold text-primary">{t.name}</div>
+                  <div className="mx-auto mt-2 max-w-xs text-sm font-medium leading-relaxed text-muted-foreground">{t.role}</div>
+                </figcaption>
+                <blockquote className="mt-6 flex-1 border-t border-border pt-6 leading-relaxed text-muted-foreground">“{t.quote}”</blockquote>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -185,7 +229,6 @@ function Home() {
           </div>
         </div>
       </section>
-
     </Shell>
   );
 }
