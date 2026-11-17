@@ -1,5 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 import { Btn, DONATE, Shell } from "@/components/site";
+import { NewsletterSignup } from "@/components/newsletter";
 import peterMendy from "@/assets/peter-mendy.png.asset.json";
 
 const A = (f: string) => `/site-assets/${f}`;
@@ -36,9 +38,9 @@ const achievements = [
 ];
 
 const stories = [
-  { img: "fe74cfc06460be3e.webp", tag: "November 2024", t: "A new classroom at St Paul's", d: "Funded entirely by our donors, this £12,000 project in Sanyang is our first fully project-managed classroom build." },
-  { img: "1bbd8df706439c7d.webp", tag: "Infrastructure", t: "Lights, fans and Wi-Fi for every class", d: "We wired every building at St Paul's — ceiling fans, lighting, security lights and power points throughout." },
-  { img: "084bf2b4500ff4ad.webp", tag: "Technology", t: "Laptops that change futures", d: "Computers and supplies giving pupils the chance to gain life-changing digital skills." },
+  { slug: "new-classroom-st-pauls", img: "fe74cfc06460be3e.webp", tag: "November 2024", t: "A new classroom at St Paul's", d: "Funded entirely by our donors, this £12,000 project in Sanyang is our first fully project-managed classroom build." },
+  { slug: "powering-learning", img: "1bbd8df706439c7d.webp", tag: "Infrastructure", t: "Lights, fans and power for every class", d: "We wired every building at St Paul's — ceiling fans, lighting, security lights and power points throughout." },
+  { slug: "school-library", img: "084bf2b4500ff4ad.webp", tag: "Education", t: "A library that opens minds", d: "Hundreds of books and a full Maths curriculum set turned a St Paul's storeroom into a working school library." },
 ];
 
 const testimonials = [
@@ -136,14 +138,19 @@ function Home() {
           <div className="mt-14 grid gap-8 md:grid-cols-3">
             {stories.map((s) => (
               <article key={s.t} className="group overflow-hidden rounded-3xl bg-card shadow-soft">
-                <div className="overflow-hidden">
-                  <img src={A(s.img)} alt={s.t} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                </div>
-                <div className="p-7">
-                  <p className="text-xs font-bold uppercase tracking-widest text-accent">{s.tag}</p>
-                  <h3 className="mt-3 text-2xl font-bold">{s.t}</h3>
-                  <p className="mt-3 text-muted-foreground">{s.d}</p>
-                </div>
+                <Link to="/news/$slug" params={{ slug: s.slug }}>
+                  <div className="overflow-hidden">
+                    <img src={A(s.img)} alt={s.t} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  </div>
+                  <div className="p-7">
+                    <p className="text-xs font-bold uppercase tracking-widest text-accent">{s.tag}</p>
+                    <h3 className="mt-3 text-2xl font-bold">{s.t}</h3>
+                    <p className="mt-3 text-muted-foreground">{s.d}</p>
+                    <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary group-hover:underline">
+                      Read the full story <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    </span>
+                  </div>
+                </Link>
               </article>
             ))}
           </div>
@@ -217,6 +224,8 @@ function Home() {
           </div>
         </div>
       </section>
+
+      <NewsletterSignup />
 
       {/* Supporters */}
       <section className="py-20">
