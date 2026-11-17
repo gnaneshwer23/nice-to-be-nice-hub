@@ -10,7 +10,8 @@ export const Route = createFileRoute("/news")({
 });
 
 function News() {
-  const [first, ...rest] = newsPosts;
+  const first = newsPosts[0]!;
+  const rest = newsPosts.slice(1);
   const progress = Math.min(100, Math.round((currentAppeal.raised / currentAppeal.target) * 100));
 
   return (
