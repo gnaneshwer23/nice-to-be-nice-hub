@@ -13,7 +13,7 @@ export const socials = [
 
 const nav = [
   { to: "/about", l: "About" }, { to: "/team", l: "Team" }, { to: "/supporters", l: "Supporters" },
-  { to: "/news", l: "News" }, { to: "/contact", l: "Contact" },
+  { to: "/news", l: "News" }, { to: "/donate", l: "Your donation" }, { to: "/contact", l: "Contact" },
 ] as const;
 
 export function Btn({ href, children, variant = "solid" }: { href: string; children: ReactNode; variant?: "solid" | "ghost" | "light" }) {
