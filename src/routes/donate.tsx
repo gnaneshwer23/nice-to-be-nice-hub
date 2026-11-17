@@ -9,6 +9,12 @@ export const Route = createFileRoute("/donate")({
   component: Donate,
 });
 
+const tiers = [
+  { a: "£10", t: "A brand-new school uniform", d: "One child walks through the gate in a uniform of their own — the item that most often decides whether a family can afford to keep sending a child to school." },
+  { a: "£25", t: "A week of school meals for a class", d: "A hot lunch keeps children in the classroom all afternoon instead of walking home, and is the reason many of our partner schools can hold pupil numbers up." },
+  { a: "£50", t: "A class set of books for the library", d: "Reading books and curriculum titles that turn a storeroom into a library children actually want to use." },
+];
+
 const funded = [
   { n: "20,000", t: "school meals served", d: "A daily meal keeps children in class instead of at home, and gives them the energy to learn." },
   { n: "500", t: "school uniforms", d: "A uniform means a child can walk through the school gate without standing out." },
@@ -73,6 +79,27 @@ function Donate() {
           </div>
         </div>
         <img src="/img/electricity-st-pauls-gambia.webp" alt="Electrical work completed at St Paul's School" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft" />
+      </section>
+
+      {/* Give an amount */}
+      <section className="bg-sun py-24 text-foreground">
+        <div className="mx-auto max-w-7xl px-6">
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">Pick an amount</p>
+          <h2 className="mt-4 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">What a gift looks like on the ground.</h2>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {tiers.map((t) => (
+              <div key={t.a} className="flex h-full flex-col rounded-3xl bg-card p-8 shadow-soft">
+                <div className="font-display text-5xl font-bold text-primary">{t.a}</div>
+                <h3 className="mt-3 text-xl font-bold">{t.t}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{t.d}</p>
+                <div className="mt-6"><Btn href={DONATE}>Give {t.a} →</Btn></div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 text-sm text-foreground/70">
+            These are typical costs, not fixed prices — give any amount you like on the appeal page, and every pound still goes into the same list of school needs.
+          </p>
+        </div>
       </section>
 
       {/* What your donation has paid for */}
