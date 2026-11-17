@@ -54,9 +54,9 @@ function Contact() {
               ))}
             </div>
           </div>
-          <div className="rounded-3xl bg-ink p-8 text-ink-foreground">
+          <div className="rounded-3xl bg-secondary p-8 text-secondary-foreground">
             <h3 className="text-2xl font-bold">Prefer to give directly?</h3>
-            <p className="mt-3 text-ink-foreground/75">Every pound brings hope and essential resources to children in The Gambia.</p>
+            <p className="mt-3 text-muted-foreground">Every pound brings hope and essential resources to children in The Gambia.</p>
             <div className="mt-6"><Btn href={DONATE}>Donate now →</Btn></div>
           </div>
         </aside>

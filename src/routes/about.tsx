@@ -77,14 +77,14 @@ function About() {
         </div>
       </section>
 
-      <section className="bg-ink py-24 text-ink-foreground">
+      <section className="bg-sun py-24 text-foreground">
         <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-sun">About The Gambia</p>
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">About The Gambia</p>
             <h2 className="mt-4 text-4xl font-bold md:text-5xl">The smiling coast of Africa.</h2>
             <ul className="mt-8 grid gap-4">
               {facts.map((f) => (
-                <li key={f} className="flex gap-3 text-ink-foreground/85"><span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-sun" />{f}</li>
+                <li key={f} className="flex gap-3 text-foreground/85"><span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent" />{f}</li>
               ))}
             </ul>
           </div>

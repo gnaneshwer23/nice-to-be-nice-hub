@@ -91,27 +91,27 @@ export function DonateBand() {
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-ink-foreground">
+    <footer className="bg-secondary text-secondary-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-3">
         <div>
-          <div className="font-display text-3xl font-bold">Nice <em className="font-medium text-sun">to be</em> Nice</div>
-          <p className="mt-3 max-w-xs text-sm text-ink-foreground/70">Supporting education in The Gambia. Registered with the Charity Commission for England & Wales, no. 1213147.</p>
+          <div className="font-display text-3xl font-bold">Nice <em className="font-medium text-primary">to be</em> Nice</div>
+          <p className="mt-3 max-w-xs text-sm text-muted-foreground">Supporting education in The Gambia. Registered with the Charity Commission for England & Wales, no. 1213147.</p>
         </div>
         <div className="grid grid-cols-2 gap-2 text-sm">
           {[{ to: "/", l: "Home" } as const, ...nav].map((n) => (
-            <Link key={n.to} to={n.to} className="text-ink-foreground/80 hover:text-sun">{n.l}</Link>
+            <Link key={n.to} to={n.to} className="text-foreground/80 hover:text-primary">{n.l}</Link>
           ))}
         </div>
         <div className="text-sm">
-          <a href={`mailto:${EMAIL}`} className="font-bold text-sun hover:underline">{EMAIL}</a>
+          <a href={`mailto:${EMAIL}`} className="font-bold text-primary hover:underline">{EMAIL}</a>
           <div className="mt-4 flex flex-wrap gap-4">
             {socials.map(([n, h]) => (
-              <a key={n} href={h} target="_blank" rel="noreferrer" className="text-ink-foreground/80 hover:text-sun">{n}</a>
+              <a key={n} href={h} target="_blank" rel="noreferrer" className="text-foreground/80 hover:text-primary">{n}</a>
             ))}
           </div>
         </div>
       </div>
-      <div className="border-t border-ink-foreground/10 py-5 text-center text-xs text-ink-foreground/50">© {new Date().getFullYear()} Nice to be Nice CIO</div>
+      <div className="border-t border-foreground/10 py-5 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} Nice to be Nice CIO</div>
       <div className="flag-stripe h-1.5" />
     </footer>
   );
