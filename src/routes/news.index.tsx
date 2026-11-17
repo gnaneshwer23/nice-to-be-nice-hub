@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { Btn, DONATE, DonateBand, PageHero, Shell, meta } from "@/components/site";
+import { Btn, DONATE, PageHero, Shell, meta } from "@/components/site";
 import { NewsletterSignup } from "@/components/newsletter";
 import { currentAppeal, newsPosts } from "@/data/news";
 
@@ -96,7 +96,6 @@ function News() {
       </section>
 
       <NewsletterSignup />
-      <DonateBand />
     </Shell>
   );
 }

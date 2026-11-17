@@ -225,8 +225,6 @@ function Home() {
         </div>
       </section>
 
-      <NewsletterSignup />
-
       {/* Supporters */}
       <section className="py-20">
         <p className="text-center text-xs font-bold uppercase tracking-[0.3em] text-muted-foreground">Proudly supported by</p>
@@ -238,6 +236,8 @@ function Home() {
           </div>
         </div>
       </section>
+
+      <NewsletterSignup />
     </Shell>
   );
 }
