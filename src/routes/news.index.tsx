@@ -4,7 +4,7 @@ import { Btn, DONATE, DonateBand, PageHero, Shell, meta } from "@/components/sit
 import { NewsletterSignup } from "@/components/newsletter";
 import { currentAppeal, newsPosts } from "@/data/news";
 
-export const Route = createFileRoute("/news")({
+export const Route = createFileRoute("/news/")({
   head: () => meta("News, projects & appeals", "Read full project stories, follow the current Badumeh School appeal and join Nice to be Nice supporter updates."),
   component: News,
 });
