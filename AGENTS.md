@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Shared site chrome (Header, Footer, Btn, PageHero, DonateBand, meta helper) lives in src/components/site.tsx; each page is its own route file using Shell — keeps nav and footer consistent across pages.
+- Newsletter signups are stored in Lovable Cloud with anonymous INSERT-only access and no public reads — collects supporter emails without exposing the subscriber list.
