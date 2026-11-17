@@ -5,9 +5,9 @@
 - [x] Replaced the testimonial carousel with the original three beneficiary portraits and quotes, including Victal Bass's updated role and school.
 - [x] Embedded the requested Nice to be Nice trailer on the home page and verified playback.
 - [x] Replaced the dark site bands with a brighter green, yellow and white palette and verified desktop and mobile layouts.
+- [x] Added a secure supporter-newsletter signup, seven full project stories and a current-appeal section; tested signup storage and desktop/mobile layouts.
 
 ## Open
-- [ ] Build supporter updates: a working newsletter signup plus expanded news stories and appeals.
 - [ ] Add £10 / £25 / £50 giving tiers to the new /donate page — waiting on the user to say what each amount buys.
 - [ ] Shopify setup is paused after the user skipped the store setup choice; no store has been created or connected.
 - [ ] Contact form still sends via the visitor's own email app (mailto). Server-side sending not set up — needs the user's go-ahead and a backend.
