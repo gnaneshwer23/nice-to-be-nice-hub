@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Completed
+- [x] Restored scroll-triggered impact counters and improved partner-logo scrolling with a seamless faster loop, pointer pause and reduced-motion support.
 - [x] Added a /donate page explaining how donations reach beneficiaries, with the GoFundMe appeal linked throughout and a "Your donation" nav entry.
 - [x] Replaced the testimonial carousel with the original three beneficiary portraits and quotes, including Victal Bass's updated role and school.
 - [x] Embedded the requested Nice to be Nice trailer on the home page and verified playback.

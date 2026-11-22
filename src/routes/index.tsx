@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Btn, DONATE, Shell } from "@/components/site";
 import { NewsletterSignup } from "@/components/newsletter";
+import { AnimatedNumber } from "@/components/animated-number";
 import peterMendy from "@/assets/peter-mendy.png.asset.json";
 
 const A = (f: string) => `/site-assets/${f}`;
@@ -64,7 +65,7 @@ const testimonials = [
   },
 ];
 
-const supporters = [
+const supporters: ReadonlyArray<readonly [string, string]> = [
   ["c566ca8f906fd1a8.jpg", "Wincheap School"], ["c7af3815b28aacd1.png", "Herne Bay Harriers FC"],
   ["58dfeaf8a4568198.jpg", "Chatham Grammar School"], ["c76e9c62fd90952c.png", "Brompton Academy"],
   ["3357a945d816880a.png", "ADM Computing"], ["dd7c906078460b36.png", "Evolve"],
@@ -98,7 +99,7 @@ function Home() {
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 px-6 py-16 md:grid-cols-4">
           {stats.map((s) => (
             <div key={s.l} className="border-l border-foreground/20 pl-6">
-              <div className="font-display text-4xl font-bold text-primary md:text-5xl">{s.n}</div>
+              <div className="font-display text-4xl font-bold text-primary md:text-5xl"><AnimatedNumber value={s.n} /></div>
               <div className="mt-2 text-sm font-medium text-foreground/75">{s.l}</div>
             </div>
           ))}
@@ -228,10 +229,14 @@ function Home() {
       {/* Supporters */}
       <section className="py-20">
         <p className="text-center text-xs font-bold uppercase tracking-[0.3em] text-muted-foreground">Proudly supported by</p>
-        <div className="mt-10 overflow-hidden">
-          <div className="animate-marquee flex w-max items-center gap-16">
-            {[...supporters, ...supporters].map(([f, n], i) => (
-              <img key={i} src={A(f!)} alt={n} className="h-14 w-auto object-contain opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0" />
+        <div className="partner-reel mt-10 overflow-hidden">
+          <div className="animate-marquee flex w-max items-center">
+            {[false, true].map((duplicate) => (
+              <div key={String(duplicate)} aria-hidden={duplicate} className="flex shrink-0 items-center gap-12 pr-12">
+                {supporters.map(([file, name]) => (
+                  <img key={file} src={A(file)} alt={duplicate ? "" : name} width={144} height={56} className="h-14 w-36 shrink-0 object-contain opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0" />
+                ))}
+              </div>
             ))}
           </div>
         </div>
