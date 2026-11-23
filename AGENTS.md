@@ -32,3 +32,4 @@ use the editor.
 - Shared site chrome (Header, Footer, Btn, PageHero, DonateBand, meta helper) lives in src/components/site.tsx; each page is its own route file using Shell — keeps nav and footer consistent across pages.
 - Newsletter signups are stored in Lovable Cloud with anonymous INSERT-only access and no public reads — collects supporter emails without exposing the subscriber list.
 - Homepage count-up figures use a browser-only effect with stable server-rendered values; logo scrolling uses identical fixed-size groups — prevents hydration mismatches and loop jumps while respecting reduced motion.
+- Contact-form messages are stored in Lovable Cloud with anonymous INSERT-only access and no public reads — messages reach the team without relying on the visitor's email app.
