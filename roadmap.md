@@ -8,10 +8,11 @@
 - [x] Replaced the dark site bands with a brighter green, yellow and white palette and verified desktop and mobile layouts.
 - [x] Added a secure supporter-newsletter signup, seven full project stories and a current-appeal section; tested signup storage and desktop/mobile layouts.
 
+- [x] Fixed dependency warnings, removed unconfirmed £ tiers, added privacy notice, contact form now saves messages.
+
 ## Open
-- [ ] Add £10 / £25 / £50 giving tiers to the new /donate page — waiting on the user to say what each amount buys.
 - [ ] Shopify setup is paused after the user skipped the store setup choice; no store has been created or connected.
-- [ ] Contact form still sends via the visitor's own email app (mailto). Server-side sending not set up — needs the user's go-ahead and a backend.
+- [ ] Email notifications (owner alerts for contact messages, newsletter sending) — waiting on the charity setting up an email domain it owns.
 
 ## Notes
 - Stripe was recommended by the payment eligibility check and the user asked for it, but the setup form was closed before it finished.
