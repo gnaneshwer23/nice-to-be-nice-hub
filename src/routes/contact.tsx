@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { Btn, DONATE, EMAIL, PageHero, Shell, meta, socials } from "@/components/site";
 
 export const Route = createFileRoute("/contact")({
@@ -12,17 +13,22 @@ const field = "w-full rounded-xl border border-input bg-card px-4 py-3 outline-n
 function Contact() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
-  function submit(e: FormEvent<HTMLFormElement>) {
+  const [busy, setBusy] = useState(false);
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const f = new FormData(form);
     const first = String(f.get("first") ?? "").trim();
     const last = String(f.get("last") ?? "").trim();
     const email = String(f.get("email") ?? "").trim();
     const msg = String(f.get("message") ?? "").trim();
     if (!first || !last || !/^\S+@\S+\.\S+$/.test(email)) { setError("Please enter your name and a valid email."); return; }
     setError("");
-    const body = `${msg}\n\n— ${first} ${last} (${email})`;
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Website enquiry from ${first} ${last}`)}&body=${encodeURIComponent(body)}`;
+    setBusy(true);
+    const { error: saveError } = await supabase.from("contact_submissions").insert({ first_name: first, last_name: last, email: email.toLowerCase(), message: msg });
+    setBusy(false);
+    if (saveError) { setError(`We couldn't send your message just now. Please try again or email ${EMAIL}.`); return; }
+    form.reset();
     setSent(true);
   }
   return (
@@ -38,8 +44,9 @@ function Contact() {
           <label className="mt-5 grid gap-2 text-sm font-medium">Email *<input name="email" type="email" required maxLength={120} className={field} /></label>
           <label className="mt-5 grid gap-2 text-sm font-medium">Message<textarea name="message" rows={6} maxLength={2000} className={field} /></label>
           {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
-          {sent && <p role="status" className="mt-4 text-sm text-primary">Your email app should now open with your message ready to send.</p>}
-          <button type="submit" className="mt-6 rounded-full bg-primary px-8 py-3.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-ink">Send message</button>
+          {sent && <p role="status" className="mt-4 text-sm text-primary">Thank you — your message has been sent to our team. We'll reply by email.</p>}
+          <p className="mt-4 text-xs text-muted-foreground">We use your details only to reply to you. See our <a href="/privacy" className="font-bold text-primary hover:underline">privacy notice</a>.</p>
+          <button type="submit" disabled={busy} className="mt-6 rounded-full bg-primary px-8 py-3.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-ink">{busy ? "Sending…" : "Send message"}</button>
         </form>
         <aside className="space-y-10">
           <div>

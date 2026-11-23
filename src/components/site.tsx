@@ -111,7 +111,7 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="border-t border-foreground/10 py-5 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} Nice to be Nice CIO</div>
+      <div className="border-t border-foreground/10 py-5 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} Nice to be Nice CIO · <Link to="/privacy" className="hover:text-primary">Privacy notice</Link></div>
       <div className="flag-stripe h-1.5" />
     </footer>
   );

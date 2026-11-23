@@ -107,7 +107,8 @@ export function NewsletterSignup() {
 
               {error && <p role="alert" className="mt-4 text-sm font-medium text-destructive">{error}</p>}
               <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                Your email is kept private and is only used for supporter updates. To change your preference or unsubscribe, email{" "}
+                Your email is kept private and is only used for supporter updates. Read our{" "}
+                <a href="/privacy" className="font-bold text-primary hover:underline">privacy notice</a>. To change your preference or unsubscribe, email{" "}
                 <a href={`mailto:${EMAIL}`} className="font-bold text-primary hover:underline">{EMAIL}</a>.
               </p>
             </form>
