@@ -31,7 +31,7 @@ function Team() {
         <section key={g.title} className={gi % 2 ? "bg-secondary py-20" : "py-20"}>
           <div className="mx-auto max-w-7xl px-6">
             <h2 className="text-4xl font-bold md:text-5xl">{g.title}</h2>
-            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div className={`mt-12 grid gap-8 ${g.people.length === 1 ? "mx-auto max-w-md" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
               {g.people.map((p) => (
                 <article key={p.name} className="overflow-hidden rounded-3xl bg-card shadow-soft">
                   <div className="px-7 pt-7"><img src={`/img/${p.img}`} alt={p.name} loading="lazy" className="h-40 w-40 rounded-2xl object-cover object-top" /></div>
