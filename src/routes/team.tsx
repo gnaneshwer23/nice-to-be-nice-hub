@@ -15,7 +15,6 @@ const groups: { title: string; people: P[] }[] = [
   ]},
   { title: "UK team", people: [
     { img: "Richard-Manley.webp", role: "Co-Founder", name: "Richard Manley", bio: "Co-founded Nice to be Nice in 2013 after his first visit. Richard makes regular trips to hand-deliver school supplies, equipment and food." },
-    { img: "jason-hollingsworth.webp", role: "Volunteer Head of Finance", name: "Jason Hollingsworth", bio: "A Chartered Accountant with 20+ years' experience, including with national charities such as Victim Support. Advising N2BN for over 10 years." },
   ]},
   { title: "Gambia team", people: [
     { img: "solomon.webp", role: "Logistics Manager", name: "Solomon Gibba", bio: "Involved since 2013 — our guide, driver and project manager, and the person we consult on almost everything we do in The Gambia." },
