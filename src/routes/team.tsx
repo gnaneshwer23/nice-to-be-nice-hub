@@ -15,7 +15,6 @@ const groups: { title: string; people: P[] }[] = [
   ]},
   { title: "UK team", people: [
     { img: "Richard-Manley.webp", role: "Co-Founder", name: "Richard Manley", bio: "Co-founded Nice to be Nice in 2013 after his first visit. Richard makes regular trips to hand-deliver school supplies, equipment and food." },
-    { img: "jason-hollingsworth.webp", role: "Volunteer Head of Finance", name: "Jason Hollingsworth", bio: "A Chartered Accountant with 20+ years' experience, including with national charities such as Victim Support. Advising N2BN for over 10 years." },
   ]},
   { title: "Gambia team", people: [
     { img: "solomon.webp", role: "Logistics Manager", name: "Solomon Gibba", bio: "Involved since 2013 — our guide, driver and project manager, and the person we consult on almost everything we do in The Gambia." },
@@ -32,7 +31,7 @@ function Team() {
         <section key={g.title} className={gi % 2 ? "bg-secondary py-20" : "py-20"}>
           <div className="mx-auto max-w-7xl px-6">
             <h2 className="text-4xl font-bold md:text-5xl">{g.title}</h2>
-            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div className={`mt-12 grid gap-8 ${g.people.length === 1 ? "mx-auto max-w-md" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
               {g.people.map((p) => (
                 <article key={p.name} className="overflow-hidden rounded-3xl bg-card shadow-soft">
                   <div className="px-7 pt-7"><img src={`/img/${p.img}`} alt={p.name} loading="lazy" className="h-40 w-40 rounded-2xl object-cover object-top" /></div>
