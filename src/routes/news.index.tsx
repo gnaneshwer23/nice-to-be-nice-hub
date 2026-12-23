@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { Btn, DONATE, PageHero, Shell, meta } from "@/components/site";
+import { Btn, GOFUNDME, PageHero, Shell, meta } from "@/components/site";
 import { NewsletterSignup } from "@/components/newsletter";
 import { currentAppeal, newsPosts } from "@/data/news";
 
@@ -64,7 +64,7 @@ function News() {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-4">
-              <Btn href={DONATE}>Give through GoFundMe →</Btn>
+              <Btn href={GOFUNDME}>Give through GoFundMe →</Btn>
               <Btn href="/donate" variant="ghost">How donations help</Btn>
             </div>
           </div>
