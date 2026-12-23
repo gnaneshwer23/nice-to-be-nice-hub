@@ -11,6 +11,7 @@
 - [x] Fixed dependency warnings, removed unconfirmed £ tiers, added privacy notice, contact form now saves messages.
 
 ## Open
+- [ ] Add direct bank and card/Apple Pay donations — waiting for the charity's bank details and confirmation to set up Stripe.
 - [ ] Shopify setup is paused after the user skipped the store setup choice; no store has been created or connected.
 - [ ] Email notifications (owner alerts for contact messages, newsletter sending) — waiting on the charity setting up an email domain it owns.
 
