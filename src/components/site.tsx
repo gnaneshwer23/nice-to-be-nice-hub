@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import logo from "@/assets/nice-to-be-nice-logo.jpg.asset.json";
 
-export const DONATE = "https://www.gofundme.com/f/the-children-at-badumeh-school-the-gambia";
+export const DONATE = "/donate";
+export const GOFUNDME = "https://www.gofundme.com/f/the-children-at-badumeh-school-the-gambia";
 export const EMAIL = "hello@nicetobenice.org.uk";
 
 export const socials = [

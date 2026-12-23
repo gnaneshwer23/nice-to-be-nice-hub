@@ -9,9 +9,10 @@
 - [x] Added a secure supporter-newsletter signup, seven full project stories and a current-appeal section; tested signup storage and desktop/mobile layouts.
 
 - [x] Fixed dependency warnings, removed unconfirmed £ tiers, added privacy notice, contact form now saves messages.
+- [x] Added direct UK and international bank-transfer donations with copy buttons; generic donate buttons now open the donation page and GoFundMe remains optional.
 
 ## Open
-- [ ] Add direct bank and card/Apple Pay donations — waiting for the charity's bank details and confirmation to set up Stripe.
+- [ ] Card/Apple Pay donations — managed Stripe requires a paid plan; waiting for the user to choose their own Stripe account, a Lovable upgrade, or bank transfers only for now.
 - [ ] Shopify setup is paused after the user skipped the store setup choice; no store has been created or connected.
 - [ ] Email notifications (owner alerts for contact messages, newsletter sending) — waiting on the charity setting up an email domain it owns.
 
