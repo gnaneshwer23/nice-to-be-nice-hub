@@ -12,7 +12,7 @@
 - [x] Added direct UK and international bank-transfer donations with copy buttons; generic donate buttons now open the donation page and GoFundMe remains optional.
 
 ## Open
-- [ ] Card/Apple Pay donations — managed Stripe requires a paid plan; waiting for the user to choose their own Stripe account, a Lovable upgrade, or bank transfers only for now.
+- [ ] Card/Apple Pay donations — the user chose their own Stripe account, but closed the secure connection form; waiting for that connection to be completed before checkout can be added.
 - [ ] Shopify setup is paused after the user skipped the store setup choice; no store has been created or connected.
 - [ ] Email notifications (owner alerts for contact messages, newsletter sending) — waiting on the charity setting up an email domain it owns.
 
