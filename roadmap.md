@@ -12,9 +12,8 @@
 - [x] Added direct UK and international bank-transfer donations with copy buttons; generic donate buttons now open the donation page and GoFundMe remains optional.
 
 ## Open
-- [ ] Card/Apple Pay donations — the user chose their own Stripe account, but closed the secure connection form; waiting for that connection to be completed before checkout can be added.
 - [ ] Shopify setup is paused after the user skipped the store setup choice; no store has been created or connected.
 - [ ] Email notifications (owner alerts for contact messages, newsletter sending) — waiting on the charity setting up an email domain it owns.
 
 ## Notes
-- Stripe was recommended by the payment eligibility check and the user asked for it, but the setup form was closed before it finished.
+- The charity chose to keep direct donations bank-transfer-only on 24 December 2026; Stripe/card/Apple Pay setup is no longer an open task. GoFundMe remains optional.
