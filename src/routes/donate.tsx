@@ -66,26 +66,6 @@ function Donate() {
         img="/img/new-classroom-gambia-school.webp"
       />
 
-      {/* Intro */}
-      <section className="mx-auto grid max-w-7xl items-center gap-16 px-6 py-24 lg:grid-cols-2">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">Not a cause, a classroom</p>
-          <h2 className="mt-4 text-4xl font-bold leading-tight md:text-5xl">Your gift becomes something you can stand in.</h2>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            We don't raise money for a general fund. Every appeal is a specific thing a school has asked for — a classroom, a water pump, a set of laptops, a term of meals — and we only buy what the school has told us it needs.
-          </p>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            You can give securely by card below, as a one-off gift or monthly, or through our GoFundMe appeal. The work your gift pays for is photographed, installed and reported back to you by the headteachers who use it.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-4">
-            <Btn href="#give">Donate securely →</Btn>
-            <Btn href={GOFUNDME} variant="ghost">GoFundMe</Btn>
-            <Btn href="/contact" variant="ghost">Ask us a question</Btn>
-          </div>
-        </div>
-        <img src="/img/electricity-st-pauls-gambia.webp" alt="Electrical work completed at St Paul's School" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft" />
-      </section>
-
       {/* Secure card donations */}
       <section id="give" className="scroll-mt-6 bg-primary py-24 text-primary-foreground">
         <div className="mx-auto grid max-w-7xl items-start gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
@@ -106,6 +86,26 @@ function Donate() {
             <DonationForm initialFrequency={frequency ?? "once"} canceled={canceled ?? false} />
           </SupporterProvider>
         </div>
+      </section>
+
+      {/* Intro */}
+      <section className="mx-auto grid max-w-7xl items-center gap-16 px-6 py-24 lg:grid-cols-2">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">Not a cause, a classroom</p>
+          <h2 className="mt-4 text-4xl font-bold leading-tight md:text-5xl">Your gift becomes something you can stand in.</h2>
+          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+            We don't raise money for a general fund. Every appeal is a specific thing a school has asked for — a classroom, a water pump, a set of laptops, a term of meals — and we only buy what the school has told us it needs.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            You can give securely by card above, as a one-off gift or monthly, or through our GoFundMe appeal. The work your gift pays for is photographed, installed and reported back to you by the headteachers who use it.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-4">
+            <Btn href="#give">Donate securely →</Btn>
+            <Btn href={GOFUNDME} variant="ghost">GoFundMe</Btn>
+            <Btn href="/contact" variant="ghost">Ask us a question</Btn>
+          </div>
+        </div>
+        <img src="/img/electricity-st-pauls-gambia.webp" alt="Electrical work completed at St Paul's School" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft" />
       </section>
 
       {/* What your donation has paid for */}
