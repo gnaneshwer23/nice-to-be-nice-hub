@@ -23,11 +23,15 @@ To test Stripe locally, export `STRIPE_SECRET_KEY=sk_test_...` in your shell bef
 
 ## How deploys work
 
-Cloudflare Workers Builds is connected to this GitHub repository. Every push to `main` is built and deployed by
-Cloudflare with its own credentials, so the repository holds no deploy secrets. Pull requests get a preview
-build from Cloudflare and run the checks in `.github/workflows/checks.yml` (type-check, tests, build).
+Cloudflare Workers Builds is connected to this GitHub repository (Worker `nice-to-be-nice-hub`, live at
+`https://nice-to-be-nice-hub.nicetobenice.workers.dev`). Every push to `main` is built and deployed by
+Cloudflare with its own credentials, so the repository holds no deploy secrets. Pull requests run the checks
+in `.github/workflows/checks.yml` (type-check, tests, build).
 
-To see a deploy, open the Worker in the Cloudflare dashboard and look at *Deployments* or *Builds*.
+To see a deploy, open the Worker in the Cloudflare dashboard and look at *Deployments* or *Builds*. If a push
+to `main` does not start a build, the Cloudflare GitHub app is not installed on the repository: install it at
+https://github.com/apps/cloudflare-workers-and-pages and grant it `nice-to-be-nice-hub`, or start a build by
+hand from the Worker's *Builds* tab (*Retry* or *Deploy*).
 
 ## One-time setup after leaving Lovable
 
@@ -41,11 +45,14 @@ To see a deploy, open the Worker in the Cloudflare dashboard and look at *Deploy
    Save and deploy. The first build publishes the site at `https://nice-to-be-nice-hub.nicetobenice.workers.dev`.
 
 2. **Stripe secret on the Worker.** The key must come from the **charity's** Stripe account: the price,
-   product and billing-portal IDs in `src/lib/donations.ts` exist only there (check *Product catalogue* for
-   the one-off and monthly donation products before going live; a key from any other account makes every
-   donation fail with "We couldn't reach Stripe"). With wrangler logged in locally (`bunx wrangler login`), run
-   `bunx wrangler secret put STRIPE_SECRET_KEY` and paste that account's live secret key, or add it under
-   the Worker's *Settings → Variables and Secrets* in the Cloudflare dashboard.
+   product and billing-portal IDs in `src/lib/donations.ts` exist only there. A restricted key with write
+   access to Checkout Sessions, Customers, Prices and Billing Portal sessions is enough. In the Worker's
+   *Settings → Variables and Secrets* add it as type **Secret** named `STRIPE_SECRET_KEY` (the names
+   `STRIPE_API_KEY` and `STRIPE-API-KEY` are accepted too) and click **Deploy**. `keep_vars` in
+   `wrangler.jsonc` keeps it across deploys.
+   Check with `https://<site>/api/health`: it reports whether the Worker sees the key, which name it found,
+   whether Stripe accepts it and which write permissions it has, and whether the site's address passes the
+   donation origin allowlist. It never returns secret values.
    Without the secret the donate form shows "Donation payments are not configured yet".
 
 3. **Supabase auth settings** (project `nice-to-be-nice`, London). In *Authentication → URL Configuration* set
