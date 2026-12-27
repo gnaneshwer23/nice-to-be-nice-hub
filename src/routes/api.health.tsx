@@ -33,11 +33,37 @@ export const Route = createFileRoute("/api/health")({
             stripe = `network-error: ${error instanceof Error ? error.name : "unknown"}`;
           }
         }
+        // Permission probes for restricted keys: an invalid body returns 400 when the key may write to the
+        // resource and 403 when it may not. Nothing is created either way.
+        const permissions: Record<string, string> = {};
+        if (key) {
+          const probes: Record<string, string> = {
+            "checkout/sessions": "mode=invalid",
+            customers: "email=not-an-email&invalid_parameter=1",
+            prices: "currency=gbp",
+            "billing_portal/sessions": "customer=cus_invalid",
+          };
+          await Promise.all(Object.entries(probes).map(async ([resource, body]) => {
+            try {
+              const response = await fetch(`https://api.stripe.com/v1/${resource}`, {
+                method: "POST",
+                headers: { Authorization: `Bearer ${key}`, "Stripe-Version": "2025-08-27.basil", "Content-Type": "application/x-www-form-urlencoded" },
+                body, signal: AbortSignal.timeout(10000),
+              });
+              permissions[resource] = response.status === 403 ? "forbidden: key lacks write permission"
+                : response.status === 401 ? "rejected-key"
+                : response.status === 400 || response.status === 404 ? "allowed"
+                : `status ${response.status}`;
+            } catch (error) {
+              permissions[resource] = `network-error: ${error instanceof Error ? error.name : "unknown"}`;
+            }
+          }));
+        }
         const origin = new URL(request.url).origin;
         let originAllowed = true;
         try { donationOrigin(origin); } catch { originAllowed = false; }
         const body = {
-          stripeKey, keyName, stripe, origin, originAllowed,
+          stripeKey, keyName, stripe, permissions, origin, originAllowed,
           supabase: process.env["SUPABASE_URL"] && process.env["SUPABASE_PUBLISHABLE_KEY"] ? "configured" : "missing",
           checkedAt: new Date().toISOString(),
         };
