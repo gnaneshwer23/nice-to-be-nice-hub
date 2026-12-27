@@ -33,12 +33,12 @@ To see a deploy, open the Worker in the Cloudflare dashboard and look at *Deploy
 
 1. **Connect the repository to Cloudflare.** In the Cloudflare dashboard: *Workers & Pages → Create →
    Import a repository*, authorise GitHub and choose `nice-to-be-nice-hub`. Settings:
-   - Project name: `nice-to-be-nice` (must match `name` in `wrangler.jsonc`)
+   - Project name: `nice-to-be-nice-hub` (must match `name` in `wrangler.jsonc`)
    - Production branch: `main`
    - Build command: `bun run build`
    - Deploy command: `npx wrangler deploy --config dist/server/wrangler.json`
    - Root directory: leave empty
-   Save and deploy. The first build publishes the site at `https://nice-to-be-nice.<your-subdomain>.workers.dev`.
+   Save and deploy. The first build publishes the site at `https://nice-to-be-nice-hub.nicetobenice.workers.dev`.
 
 2. **Stripe secret on the Worker.** The key must come from the **charity's** Stripe account: the price,
    product and billing-portal IDs in `src/lib/donations.ts` exist only there (check *Product catalogue* for

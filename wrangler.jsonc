@@ -4,7 +4,7 @@
   // adds the entry point and static-assets settings, so main/assets are not set here. Deploy from that file:
   //   bunx wrangler deploy --config dist/server/wrangler.json
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "nice-to-be-nice",
+  "name": "nice-to-be-nice-hub",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,

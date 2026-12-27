@@ -8,8 +8,14 @@ const sessionSchema = z.object({
   metadata: z.record(z.string(), z.string()).nullable(),
 });
 
+// The documented name is STRIPE_SECRET_KEY; the other spellings are accepted so a secret added in the
+// Cloudflare dashboard under a slightly different name still works.
+export function stripeSecretKey(): string | undefined {
+  return process.env["STRIPE_SECRET_KEY"] || process.env["STRIPE_API_KEY"] || process.env["STRIPE-API-KEY"] || undefined;
+}
+
 async function stripeRequest(path: string, body?: URLSearchParams, idempotencyKey?: string): Promise<unknown> {
-  const key = process.env["STRIPE_SECRET_KEY"];
+  const key = stripeSecretKey();
   if (!key) throw new Error("Donation payments are not configured yet. Please contact our team.");
   const headers = new Headers({ Authorization: `Bearer ${key}`, "Stripe-Version": "2025-08-27.basil" });
   if (body) headers.set("Content-Type", "application/x-www-form-urlencoded");

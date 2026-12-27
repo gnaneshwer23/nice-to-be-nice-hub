@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { donationOrigin } from "@/lib/donations.server";
+import { donationOrigin, stripeSecretKey } from "@/lib/donations.server";
 import { donationPrices } from "@/lib/donations";
 
 // GET /api/health: configuration check for the deployed Worker. Reports presence and mode of the
@@ -8,7 +8,8 @@ export const Route = createFileRoute("/api/health")({
   server: {
     handlers: {
       GET: async ({ request }) => {
-        const key = process.env["STRIPE_SECRET_KEY"] ?? "";
+        const key = stripeSecretKey() ?? "";
+        const keyName = process.env["STRIPE_SECRET_KEY"] ? "STRIPE_SECRET_KEY" : process.env["STRIPE_API_KEY"] ? "STRIPE_API_KEY" : process.env["STRIPE-API-KEY"] ? "STRIPE-API-KEY" : "none";
         const stripeKey = !key ? "missing"
           : key.startsWith("sk_live_") ? "live"
           : key.startsWith("sk_test_") ? "test"
@@ -36,7 +37,7 @@ export const Route = createFileRoute("/api/health")({
         let originAllowed = true;
         try { donationOrigin(origin); } catch { originAllowed = false; }
         const body = {
-          stripeKey, stripe, origin, originAllowed,
+          stripeKey, keyName, stripe, origin, originAllowed,
           supabase: process.env["SUPABASE_URL"] && process.env["SUPABASE_PUBLISHABLE_KEY"] ? "configured" : "missing",
           checkedAt: new Date().toISOString(),
         };
