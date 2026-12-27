@@ -28,11 +28,15 @@ async function stripeRequest(path: string, body?: URLSearchParams, idempotencyKe
 export function donationOrigin(origin: string): string {
   const url = new URL(origin);
   const allowed = [
-    "https://nice-to-be-nice-hub.lovable.app",
-    "https://id-preview--9bd2c7b5-ab3e-4b5e-a207-c237c36ab29a.lovable.app",
+    "https://nicetobenice.org.uk",
+    "https://www.nicetobenice.org.uk",
     "http://localhost:8080",
+    "http://127.0.0.1:8080",
+    ...(process.env["DONATION_ORIGINS"]?.split(",").map(origin => origin.trim()).filter(Boolean) ?? []),
   ];
-  if (!allowed.includes(url.origin)) throw new Error("Please donate from the Nice to be Nice website.");
+  // Cloudflare Workers preview URLs for this worker, e.g. https://nice-to-be-nice.<account>.workers.dev
+  const workersPreview = /^https:\/\/nice-to-be-nice(-[a-z0-9-]+)?\.[a-z0-9-]+\.workers\.dev$/;
+  if (!allowed.includes(url.origin) && !workersPreview.test(url.origin)) throw new Error("Please donate from the Nice to be Nice website.");
   return url.origin;
 }
 

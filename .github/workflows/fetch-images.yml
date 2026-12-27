@@ -1,0 +1,26 @@
+name: Fetch self-hosted images (one-off)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download images from the current sites
+        run: |
+          set -euo pipefail
+          mkdir -p public/img
+          curl -fsSL -o public/img/nice-to-be-nice-logo.jpg "https://nice-to-be-nice-hub.lovable.app/__l5e/assets-v1/cbfb9954-c200-4d78-81ed-41e82313291b/nice-to-be-nice-logo.jpg"
+          curl -fsSL -o public/img/peter-mendy.png "https://nice-to-be-nice-hub.lovable.app/__l5e/assets-v1/7c280a1e-f6af-4496-b343-ad8b0ebbc6e3/peter-mendy.png"
+          file public/img/nice-to-be-nice-logo.jpg public/img/peter-mendy.png
+          file public/img/nice-to-be-nice-logo.jpg | grep -q "JPEG image"
+          file public/img/peter-mendy.png | grep -q "PNG image"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/img/nice-to-be-nice-logo.jpg public/img/peter-mendy.png
+          git commit -m "Add self-hosted logo and Peter Mendy portrait"
+          git push

@@ -1,0 +1,21 @@
+{
+  // Cloudflare Workers config. Deployed by .github/workflows/deploy.yml with `wrangler deploy`.
+  // `bun run build` (Nitro, cloudflare-module preset) merges this file into dist/server/wrangler.json and
+  // adds the entry point and static-assets settings, so main/assets are not set here.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nice-to-be-nice",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  // Public settings only. Secrets (STRIPE_SECRET_KEY) are set with `wrangler secret put`, never here.
+  "vars": {
+    "SUPABASE_URL": "https://lssmyxlphsoxwwhxnwop.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_kOl46AtdtwLsPvaf5wYmFg_y6hOIilM"
+  }
+  // Once nicetobenice.org.uk is on Cloudflare nameservers (README, step 5), uncomment to attach the domain:
+  // ,"routes": [
+  //   { "pattern": "nicetobenice.org.uk", "custom_domain": true },
+  //   { "pattern": "www.nicetobenice.org.uk", "custom_domain": true }
+  // ]
+}

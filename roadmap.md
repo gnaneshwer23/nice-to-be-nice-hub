@@ -17,8 +17,8 @@
 - [ ] Shopify setup is paused after the user skipped the store setup choice; no store has been created or connected.
 - [ ] Owner alerts for contact messages — waiting on the charity setting up an email domain it owns.
 - [ ] Connect newsletter signup to a dedicated mailing-list service — Mailchimp connection did not run because a new request arrived; waiting on a completed connection before sending supporter details.
-- [ ] Verify Stripe checkout end to end once STRIPE_SECRET_KEY is set in Lovable secrets, including cards and wallet availability.
+- [ ] Verify Stripe checkout end to end once STRIPE_SECRET_KEY is set as a Cloudflare Worker secret, including cards and wallet availability.
 - [ ] Add £5/£10/£15 and custom donations, both one-off and monthly until canceled; guest one-off and no added tax confirmed; monthly supporter sign-in confirmed; provide cancellation access.
 
 ## Notes
-- The charity chose bank transfers only on 24 December 2026, then requested Stripe on 27 December. Bank details were removed from the site on 27 December; until STRIPE_SECRET_KEY is configured the form shows "Donation payments are not configured yet" instead of opening checkout. GoFundMe remains optional.
+- The charity chose bank transfers only on 24 December 2026, then requested Stripe on 27 December. Bank details were removed from the site on 27 December; until STRIPE_SECRET_KEY is configured on the Worker the form shows "Donation payments are not configured yet" instead of opening checkout. GoFundMe remains optional.
