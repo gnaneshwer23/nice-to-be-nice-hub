@@ -41,7 +41,8 @@ Two things start a build, and either is enough:
   `.github/workflows/checks.yml` asks Cloudflare to build that exact commit. It needs the repository secret
   `CLOUDFLARE_API_TOKEN`: in Cloudflare go to *My Profile → API Tokens → Create Token*, use the
   *Edit Cloudflare Workers* template (or a custom token with *Workers Builds Configuration: Edit*), then add
-  it under the repository's *Settings → Secrets and variables → Actions*. Without the secret the job only
+  it under the repository's *Settings → Secrets and variables → Actions*. It belongs on GitHub only: do not add it to
+  the Worker's *Variables and Secrets* in Cloudflare. Without the secret the job only
   prints a notice.
 
 A build can also be started by hand from the Worker's *Builds* tab (*Retry* or *Deploy*). To check that
