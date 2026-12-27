@@ -37,12 +37,11 @@ function Privacy() {
         </Block>
 
         <Block title="Where your details are stored">
-          <p>Supporter and contact details are held in our secure website database, provided by our website platform Lovable. Only authorised charity team members can view them; website visitors cannot.</p>
+          <p>Supporter and contact details are held in our secure website database, provided by Supabase and hosted in London, UK. Only authorised charity team members can view them; website visitors cannot. Donation payments are handled by Stripe and your card details never reach our website.</p>
         </Block>
 
         <Block title="Website visitor statistics">
-          <p>We use Lovable's built-in visitor analytics. It uses no cookies, stores nothing on your device, doesn't keep IP addresses and doesn't identify you. Lovable collects this data for us. <a href="https://lovable.dev/privacy" target="_blank" rel="noreferrer" className="font-bold text-primary hover:underline">Lovable's privacy policy</a> explains how it handles it.</p>
-          <p>It records the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, errors, and which buttons and links are clicked. Detailed data is kept for 90 days and daily summaries for a year. This is recorded for every visitor.</p>
+          <p>Our website is served by Cloudflare, which gives us aggregate traffic statistics such as the number of visits, the pages visited, visitor countries and browser types. These statistics use no cookies, store nothing on your device and don't identify you. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer" className="font-bold text-primary hover:underline">Cloudflare's privacy policy</a> explains how it handles this data.</p>
         </Block>
 
         <Block title="Other services on this site">

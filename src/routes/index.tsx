@@ -3,7 +3,6 @@ import { ArrowRight } from "lucide-react";
 import { Btn, DONATE, Shell } from "@/components/site";
 import { NewsletterSignup } from "@/components/newsletter";
 import { AnimatedNumber } from "@/components/animated-number";
-import peterMendy from "@/assets/peter-mendy.png.asset.json";
 
 const A = (f: string) => `/site-assets/${f}`;
 
@@ -60,7 +59,7 @@ const testimonials = [
   {
     name: "Peter Mendy",
     role: "Chair of the St Paul's School Management Committee",
-    img: peterMendy.url,
+    img: "/img/peter-mendy.png",
     quote: "We cannot thank Nice to Be Nice enough for their longstanding and ongoing support of St Paul’s. They have delivered many projects at our school including connection of electricity, upgrading water supplies, improving security, provision of much equipment & materials as well as a brand new classroom. May their work continue by the grace of God.",
   },
 ];

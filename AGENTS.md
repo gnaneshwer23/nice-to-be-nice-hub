@@ -1,35 +1,11 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
+# Working on this repository
 
-## What Lovable manages
-
-Rules outside this block are the project's own. Change the pieces below in
-Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
-connected, `send_message` asks Lovable to do it; otherwise ask the user to
-use the editor.
-
-- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
-  Ask Lovable to change the schema.
-- **Generated files.** Do not edit a file whose header says it is automatically
-  generated.
-- **AI gateway.** Keep model calls on Lovable's gateway, and keep
-  `LOVABLE_API_KEY` out of browser code.
-- **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `add_connector` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
-- **Secrets.** Lovable manages them. Do not put secret values in the repo.
-<!-- LOVABLE:END -->
+- Hosted on Cloudflare Workers, deployed by GitHub Actions on every push to `main` (.github/workflows/deploy.yml). Database and supporter sign-in are a Supabase project owned by the charity; payments are Stripe Checkout.
+- Secrets live only in Cloudflare Worker secrets and GitHub Actions secrets, never in the repo. `.env` holds public values only.
+- Schema changes go in `drizzle/migrations/` and are applied to the Supabase project (see README).
+- Never force-push `main`.
 
 - Shared site chrome (Header, Footer, Btn, PageHero, DonateBand, meta helper) lives in src/components/site.tsx; each page is its own route file using Shell — keeps nav and footer consistent across pages.
-- Newsletter signups are stored in Lovable Cloud with anonymous INSERT-only access and no public reads — collects supporter emails without exposing the subscriber list.
+- Newsletter signups are stored in Supabase with anonymous INSERT-only access and no public reads — collects supporter emails without exposing the subscriber list.
 - Homepage count-up figures use a browser-only effect with stable server-rendered values; logo scrolling uses identical fixed-size groups — prevents hydration mismatches and loop jumps while respecting reduced motion.
-- Contact-form messages are stored in Lovable Cloud with anonymous INSERT-only access and no public reads — messages reach the team without relying on the visitor's email app.
+- Contact-form messages are stored in Supabase with anonymous INSERT-only access and no public reads — messages reach the team without relying on the visitor's email app.

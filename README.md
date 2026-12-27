@@ -1,26 +1,75 @@
-# Nice To Be Nice Hub
+# Nice To Be Nice
 
-Imported website: https://nicetobenice.org.uk/
+Website for Nice to be Nice CIO (registered charity 1213147), supporting education in The Gambia.
+Live at https://nicetobenice.org.uk once the domain is pointed at Cloudflare (see below).
 
-This project was built with [Lovable](https://lovable.dev).
+Stack: TanStack Start (React 19, Vite 8, Tailwind 4), deployed to **Cloudflare Workers** from **GitHub Actions**.
+Newsletter signups, contact messages and supporter sign-in use a **Supabase** project owned by the charity.
+Donations are **Stripe Checkout** (one-off and monthly) with Stripe's billing portal for cancellations.
 
-**Live app**: https://nice-to-be-nice-hub.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/9bd2c7b5-ab3e-4b5e-a207-c237c36ab29a).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Develop locally
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev        # http://127.0.0.1:8080
+bun run test
+bun run build      # Cloudflare Worker build in dist/
+bun run preview:worker   # run the built Worker locally with wrangler
 ```
+
+`.env` holds only public values (Supabase URL and publishable key). Server secrets are never committed.
+To test Stripe locally, export `STRIPE_SECRET_KEY=sk_test_...` in your shell before `bun run dev`.
+
+## How deploys work
+
+Every push to `main` runs `.github/workflows/deploy.yml`: type-check, tests and build, then `wrangler deploy`.
+Pull requests run the checks only. Nothing else deploys the site.
+
+## One-time setup after leaving Lovable
+
+1. **Cloudflare account and token.** Create a free Cloudflare account. In *My Profile → API Tokens* create a token
+   from the "Edit Cloudflare Workers" template. In the GitHub repo add two Actions secrets:
+   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (the account ID is on the Workers overview page).
+   The first push to `main` then publishes the site at `https://nice-to-be-nice.<your-subdomain>.workers.dev`.
+
+2. **Stripe secret on the Worker.** With wrangler logged in locally (`bunx wrangler login`), run
+   `bunx wrangler secret put STRIPE_SECRET_KEY` and paste the live secret key. The price and product IDs
+   are in `src/lib/donations.ts`; the billing-portal configuration ID is there too.
+   Without the secret the donate form shows "Donation payments are not configured yet".
+
+3. **Supabase auth settings** (project `nice-to-be-nice`, London). In *Authentication → URL Configuration* set
+   Site URL to `https://nicetobenice.org.uk` and add redirect URLs `https://nicetobenice.org.uk/**`,
+   `https://www.nicetobenice.org.uk/**`, your `*.workers.dev` URL and `http://127.0.0.1:8080/**`.
+   Monthly donors sign in with an emailed magic link. Supabase's built-in mailer is rate-limited to a handful
+   of emails per hour, so before launch set a custom SMTP sender in *Authentication → SMTP Settings*
+   (any provider; the charity's Microsoft 365 mailbox works). To offer "Continue with Google", enable the
+   Google provider in Supabase and set `VITE_ENABLE_GOOGLE_SIGN_IN="true"` in `.env`.
+
+4. **Export existing data from Lovable.** Newsletter subscribers and contact messages collected so far live in
+   Lovable Cloud, not in the new project. Export both tables as CSV from the Lovable Cloud database view
+   before cancelling Lovable, then import them in the Supabase dashboard (*Table Editor → Import data*).
+
+5. **Point the domain at Cloudflare.** `nicetobenice.org.uk` is currently on Microsoft 365 nameservers
+   (`ns1-4.bdm.microsoftonline.com`) because the charity's email is Microsoft 365. Workers custom domains need
+   the zone on Cloudflare:
+   - In Cloudflare, *Add a domain* → `nicetobenice.org.uk` (free plan). Cloudflare scans and imports the
+     existing records. Check these are present before switching, so email keeps working:
+     `MX @ → nicetobenice-org-uk.mail.protection.outlook.com (priority 0)`,
+     `TXT @ → v=spf1 include:spf.protection.outlook.com -all`,
+     `TXT @ → mscid=…` (Microsoft verification), `CNAME autodiscover → autodiscover.outlook.com`, plus any
+     DKIM `selector1._domainkey` / `selector2._domainkey` CNAMEs shown in the Microsoft 365 admin centre.
+     Delete the imported `A @ → 91.197.229.72` and `CNAME www` records (they point at the old WordPress host).
+   - At the domain registrar, change the nameservers to the two Cloudflare gives you.
+   - Uncomment the `routes` block in `wrangler.jsonc`, push to `main`, and Cloudflare issues the certificate
+     and serves the site on both `nicetobenice.org.uk` and `www`.
+   - The old WordPress site (wp-admin) stops being reachable at the domain at that point. Take a final
+     WordPress export first if anything there is still needed.
+
+6. **Retire Lovable.** Disconnect the GitHub repo in the Lovable project settings, then cancel the Lovable
+   subscription. Nothing in this repo depends on Lovable any more.
+
+## Database changes
+
+Schema history is in `drizzle/migrations/`. Apply a new migration to the Supabase project with the
+Supabase SQL editor or `drizzle-kit migrate` with `DATABASE_URL` set to the project's connection string.
+Both tables are insert-only for anonymous visitors (row level security); reads need the dashboard or a service role.
