@@ -12,8 +12,8 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "deploy": "wrangler deploy",
-    "preview:worker": "wrangler dev"
+    "deploy": "wrangler deploy --config dist/server/wrangler.json",
+    "preview:worker": "wrangler dev --config dist/server/wrangler.json"
   },
   "overrides": {
     "rolldown": "1.2.1",

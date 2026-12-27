@@ -14,9 +14,16 @@ async function stripeRequest(path: string, body?: URLSearchParams, idempotencyKe
   const headers = new Headers({ Authorization: `Bearer ${key}`, "Stripe-Version": "2025-08-27.basil" });
   if (body) headers.set("Content-Type", "application/x-www-form-urlencoded");
   if (idempotencyKey) headers.set("Idempotency-Key", idempotencyKey);
-  const response = await fetch(`https://api.stripe.com/v1/${path}`, {
-    method: body ? "POST" : "GET", headers, ...(body ? { body } : {}), signal: AbortSignal.timeout(20000),
-  });
+  let response: Response;
+  try {
+    response = await fetch(`https://api.stripe.com/v1/${path}`, {
+      method: body ? "POST" : "GET", headers, ...(body ? { body } : {}), signal: AbortSignal.timeout(20000),
+    });
+  } catch (error) {
+    // Network failures and timeouts: log the detail, show the donor a plain message.
+    console.error("Stripe donation request failed", path.split("?")[0], error instanceof Error ? error.message : error);
+    throw new Error("We couldn't reach Stripe. Please try again or contact our team.");
+  }
   if (!response.ok) {
     // Never return provider payloads, customer details or credentials to the browser.
     console.error("Stripe donation request failed", response.status, path.split("?")[0]);

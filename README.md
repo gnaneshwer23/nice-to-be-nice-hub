@@ -32,9 +32,12 @@ Pull requests run the checks only. Nothing else deploys the site.
    `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (the account ID is on the Workers overview page).
    The first push to `main` then publishes the site at `https://nice-to-be-nice.<your-subdomain>.workers.dev`.
 
-2. **Stripe secret on the Worker.** With wrangler logged in locally (`bunx wrangler login`), run
-   `bunx wrangler secret put STRIPE_SECRET_KEY` and paste the live secret key. The price and product IDs
-   are in `src/lib/donations.ts`; the billing-portal configuration ID is there too.
+2. **Stripe secret on the Worker.** The key must come from the **charity's** Stripe account: the price,
+   product and billing-portal IDs in `src/lib/donations.ts` exist only there (check *Product catalogue* for
+   the one-off and monthly donation products before going live; a key from any other account makes every
+   donation fail with "We couldn't reach Stripe"). With wrangler logged in locally (`bunx wrangler login`), run
+   `bunx wrangler secret put STRIPE_SECRET_KEY` and paste that account's live secret key, or add it under
+   the Worker's *Settings → Variables and Secrets* in the Cloudflare dashboard.
    Without the secret the donate form shows "Donation payments are not configured yet".
 
 3. **Supabase auth settings** (project `nice-to-be-nice`, London). In *Authentication → URL Configuration* set
