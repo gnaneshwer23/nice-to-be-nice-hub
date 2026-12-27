@@ -48,4 +48,5 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy
+          # The build writes the full Worker config (entry point, assets dir) to dist/server/wrangler.json.
+          command: deploy --config dist/server/wrangler.json
