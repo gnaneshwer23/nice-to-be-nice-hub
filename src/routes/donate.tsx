@@ -1,11 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 import { Btn, DonateBand, GOFUNDME, PageHero, Shell, meta } from "@/components/site";
+import { DonationForm } from "@/components/donation-form";
+import { SupporterProvider } from "@/components/supporter-auth";
+
+type DonateSearch = { canceled?: boolean; frequency?: "once" | "monthly" };
 
 export const Route = createFileRoute("/donate")({
+  // Stripe sends supporters back here after a cancelled checkout or the billing portal.
+  validateSearch: (search: Record<string, unknown>): DonateSearch => ({
+    ...(search["canceled"] === "1" || search["canceled"] === 1 || search["canceled"] === true ? { canceled: true } : {}),
+    ...(search["frequency"] === "monthly" || search["frequency"] === "once" ? { frequency: search["frequency"] } : {}),
+  }),
   head: () => meta(
     "Where your donation goes",
-    "See exactly how donations support children in The Gambia — classrooms, meals, uniforms, books, laptops, water and power — then give securely through our GoFundMe appeal.",
+    "See exactly how donations support children in The Gambia — classrooms, meals, uniforms, books, laptops, water and power — then give securely by card through Stripe.",
   ),
   component: Donate,
 });
@@ -48,51 +56,8 @@ const otherWays = [
   ["Ask us a question first", "Not sure where your money would go? Email us and we'll tell you exactly which project it would fund."],
 ];
 
-function CopyDetail({ label, value }: { label: string; value: string }) {
-  const [copied, setCopied] = useState(false);
-
-  async function copyValue() {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
-  }
-
-  return (
-    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-t border-border py-4 first:border-t-0 first:pt-0 last:pb-0">
-      <div className="min-w-0">
-        <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{label}</p>
-        <p className="mt-1 break-words font-display text-xl font-bold text-foreground">{value}</p>
-      </div>
-      <button
-        type="button"
-        onClick={() => void copyValue()}
-        aria-label={`Copy ${label}`}
-        className="shrink-0 rounded-full border border-border px-4 py-2 text-xs font-bold text-primary transition-colors hover:bg-secondary"
-      >
-        {copied ? "Copied" : "Copy"}
-      </button>
-    </div>
-  );
-}
-
-const ukBankDetails = [
-  ["Account name", "NICE TO BE NICE"],
-  ["Bank", "The Co-operative Bank"],
-  ["Sort code", "08-92-99"],
-  ["Account number", "67431858"],
-] as const;
-
-const internationalBankDetails = [
-  ["Account name", "NICE TO BE NICE"],
-  ["Bank", "The Co-operative Bank"],
-  ["IBAN", "GB45CPBK08929967431858"],
-  ["BIC", "CPBKGB22"],
-] as const;
-
 function Donate() {
+  const { canceled, frequency } = Route.useSearch();
   return (
     <Shell>
       <PageHero
@@ -110,10 +75,10 @@ function Donate() {
             We don't raise money for a general fund. Every appeal is a specific thing a school has asked for — a classroom, a water pump, a set of laptops, a term of meals — and we only buy what the school has told us it needs.
           </p>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            You can donate directly by bank transfer below or through our GoFundMe appeal. The work your gift pays for is photographed, installed and reported back to you by the headteachers who use it.
+            You can give securely by card below, as a one-off gift or monthly, or through our GoFundMe appeal. The work your gift pays for is photographed, installed and reported back to you by the headteachers who use it.
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
-            <Btn href="#bank-transfer">Donate by bank transfer →</Btn>
+            <Btn href="#give">Donate securely →</Btn>
             <Btn href={GOFUNDME} variant="ghost">GoFundMe</Btn>
             <Btn href="/contact" variant="ghost">Ask us a question</Btn>
           </div>
@@ -121,33 +86,25 @@ function Donate() {
         <img src="/img/electricity-st-pauls-gambia.webp" alt="Electrical work completed at St Paul's School" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft" />
       </section>
 
-      {/* Direct bank donations */}
-      <section id="bank-transfer" className="scroll-mt-6 bg-primary py-24 text-primary-foreground">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="max-w-3xl">
+      {/* Secure card donations */}
+      <section id="give" className="scroll-mt-6 bg-primary py-24 text-primary-foreground">
+        <div className="mx-auto grid max-w-7xl items-start gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <div className="max-w-xl">
             <p className="text-xs font-bold uppercase tracking-[0.3em] text-sun">Direct to Nice to be Nice</p>
-            <h2 className="mt-4 text-4xl font-bold leading-tight md:text-5xl">Donate by bank transfer.</h2>
+            <h2 className="mt-4 text-4xl font-bold leading-tight md:text-5xl">Give securely by card.</h2>
             <p className="mt-6 text-lg leading-relaxed text-primary-foreground/80">
-              Use these details in your banking app to donate directly, without going through GoFundMe. Choose the UK or international details below and copy anything you need.
+              Choose £5, £10, £15 or your own amount, once or every month. Payments are taken by Stripe, so your card details never touch this website, and every pound goes straight to the appeals the schools have asked for.
+            </p>
+            <p className="mt-4 text-lg leading-relaxed text-primary-foreground/80">
+              Monthly supporters can sign in at any time to manage or cancel their giving. One-off gifts need no account.
+            </p>
+            <p className="mt-8 text-sm text-primary-foreground/75">
+              Want to tell us which appeal your gift is for? <a href="mailto:hello@nicetobenice.org.uk" className="font-bold text-sun underline underline-offset-4">Email our team</a>.
             </p>
           </div>
-          <div className="mt-12 grid gap-8 lg:grid-cols-2">
-            <article className="rounded-3xl bg-card p-8 text-foreground shadow-soft">
-              <h3 className="font-display text-2xl font-bold text-primary">UK bank transfers</h3>
-              <div className="mt-6">
-                {ukBankDetails.map(([label, value]) => <CopyDetail key={label} label={label} value={value} />)}
-              </div>
-            </article>
-            <article className="rounded-3xl bg-card p-8 text-foreground shadow-soft">
-              <h3 className="font-display text-2xl font-bold text-primary">International bank transfers</h3>
-              <div className="mt-6">
-                {internationalBankDetails.map(([label, value]) => <CopyDetail key={label} label={label} value={value} />)}
-              </div>
-            </article>
-          </div>
-          <p className="mt-8 text-sm text-primary-foreground/75">
-            Need help with a transfer or want to tell us which appeal your gift is for? <a href="mailto:hello@nicetobenice.org.uk" className="font-bold text-sun underline underline-offset-4">Email our team</a>.
-          </p>
+          <SupporterProvider>
+            <DonationForm initialFrequency={frequency ?? "once"} canceled={canceled ?? false} />
+          </SupporterProvider>
         </div>
       </section>
 
@@ -210,7 +167,7 @@ function Donate() {
             </div>
             <p className="mt-6 text-xs text-foreground/60">Figures as at November 2026 — the live total is always on the appeal page.</p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Btn href="#bank-transfer">Donate by bank transfer →</Btn>
+              <Btn href="#give">Donate securely →</Btn>
               <Btn href={GOFUNDME} variant="ghost">GoFundMe</Btn>
               <Btn href="/news" variant="ghost">See past projects</Btn>
             </div>
