@@ -13,7 +13,9 @@
 
 ## Open
 - [ ] Shopify setup is paused after the user skipped the store setup choice; no store has been created or connected.
-- [ ] Email notifications (owner alerts for contact messages, newsletter sending) — waiting on the charity setting up an email domain it owns.
+- [ ] Owner alerts for contact messages — waiting on the charity setting up an email domain it owns.
+- [ ] Connect newsletter signup to a dedicated mailing-list service — Mailchimp connection did not run because a new request arrived; waiting on a completed connection before sending supporter details.
+- [ ] Replace bank-transfer donations with secure Stripe checkout — waiting on confirmation of managed payments versus the charity's existing Stripe account; never display a secret key on the donation page.
 
 ## Notes
-- The charity chose to keep direct donations bank-transfer-only on 24 December 2026; Stripe/card/Apple Pay setup is no longer an open task. GoFundMe remains optional.
+- The charity chose bank transfers only on 24 December 2026, then requested Stripe on 27 December. Keep the current donation options until secure Stripe setup is confirmed. GoFundMe remains optional.
