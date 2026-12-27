@@ -34,6 +34,10 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: 2fbbd53422e16367dc0faa8fd8c77945
       CLOUDFLARE_BUILD_TRIGGER_ID: 0cc966a4-c4a7-46bb-a223-be602bf1617c
     steps:
+      - name: List the names of the secrets this workflow can see
+        env:
+          SECRET_NAMES: ${{ toJSON(secrets) }}
+        run: echo "$SECRET_NAMES" | python3 -c 'import json,sys; print("secrets visible to this job:", sorted(json.load(sys.stdin).keys()))'
       - name: Start a Cloudflare Workers build of this commit
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
