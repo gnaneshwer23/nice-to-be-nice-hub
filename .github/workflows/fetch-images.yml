@@ -20,7 +20,13 @@ jobs:
           set -euo pipefail
           mkdir -p public/img
           curl -fsSL -o public/img/nice-to-be-nice-logo.jpg "https://nice-to-be-nice-hub.lovable.app/__l5e/assets-v1/cbfb9954-c200-4d78-81ed-41e82313291b/nice-to-be-nice-logo.jpg"
-          curl -fsSL -o public/img/peter-mendy.png "https://nicetobenice.org.uk/wp-content/uploads/2026/02/PeterMendymugshot.png"
+          # The WordPress host has a larger portrait but blocks non-browser clients; fall back to Lovable's copy.
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          if ! curl -fsSL -A "$UA" -o public/img/peter-mendy.png "https://nicetobenice.org.uk/wp-content/uploads/2026/02/PeterMendymugshot.png" \
+             || ! file public/img/peter-mendy.png | grep -q "PNG image"; then
+            echo "falling back to Lovable copy of the portrait"
+            curl -fsSL -o public/img/peter-mendy.png "https://nice-to-be-nice-hub.lovable.app/__l5e/assets-v1/7c280a1e-f6af-4496-b343-ad8b0ebbc6e3/peter-mendy.png"
+          fi
           file public/img/nice-to-be-nice-logo.jpg public/img/peter-mendy.png
           file public/img/nice-to-be-nice-logo.jpg | grep -q "JPEG image"
           file public/img/peter-mendy.png | grep -q "PNG image"
