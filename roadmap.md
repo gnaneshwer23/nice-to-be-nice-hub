@@ -16,7 +16,7 @@
 - [ ] Owner alerts for contact messages — waiting on the charity setting up an email domain it owns.
 - [ ] Connect newsletter signup to a dedicated mailing-list service — Mailchimp connection did not run because a new request arrived; waiting on a completed connection before sending supporter details.
 - [ ] Replace public bank details with secure Stripe checkout using the connected existing account; verify cards and wallet availability.
-- [ ] Add £5/£10/£15 and custom donations, both one-off and monthly until canceled; confirm sign-in and donation tax preferences and provide cancellation access.
+- [ ] Add £5/£10/£15 and custom donations, both one-off and monthly until canceled; guest one-off and no added tax confirmed; monthly sign-in decision pending; provide cancellation access.
 
 ## Notes
 - The charity chose bank transfers only on 24 December 2026, then requested Stripe on 27 December. Keep the current donation options until secure Stripe setup is confirmed. GoFundMe remains optional.
