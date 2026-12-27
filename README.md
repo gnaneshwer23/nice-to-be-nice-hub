@@ -44,7 +44,8 @@ Two things start a build, and either is enough:
   it under the repository's *Settings → Secrets and variables → Actions*. Without the secret the job only
   prints a notice.
 
-A build can also be started by hand from the Worker's *Builds* tab (*Retry* or *Deploy*).
+A build can also be started by hand from the Worker's *Builds* tab (*Retry* or *Deploy*). To check that
+automatic deploys work, push a commit to `main` and look for a new entry under *Builds* within a minute.
 
 ## One-time setup after leaving Lovable
 
