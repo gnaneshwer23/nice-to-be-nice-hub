@@ -1,6 +1,11 @@
 name: Fetch self-hosted images (one-off)
 on:
   workflow_dispatch:
+  # Runs once when this file lands on the branch; the commit it pushes back uses GITHUB_TOKEN,
+  # which does not start workflows, so it cannot loop. Delete this file once the images are in.
+  push:
+    branches: [claude/zen-cerf-e29wut]
+    paths: [".github/workflows/fetch-images.yml"]
 permissions:
   contents: write
 jobs:
@@ -9,6 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Download images from the current sites
+        if: ${{ hashFiles('public/img/nice-to-be-nice-logo.jpg', 'public/img/peter-mendy.png') == '' }}
         run: |
           set -euo pipefail
           mkdir -p public/img
@@ -18,6 +24,7 @@ jobs:
           file public/img/nice-to-be-nice-logo.jpg | grep -q "JPEG image"
           file public/img/peter-mendy.png | grep -q "PNG image"
       - name: Commit
+        if: ${{ hashFiles('public/img/nice-to-be-nice-logo.jpg', 'public/img/peter-mendy.png') == '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
