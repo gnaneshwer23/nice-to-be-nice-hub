@@ -24,6 +24,8 @@ To test Stripe locally, export `STRIPE_SECRET_KEY=sk_test_...` in your shell bef
 
 Every push to `main` runs `.github/workflows/deploy.yml`: type-check, tests and build, then `wrangler deploy`.
 Pull requests run the checks only. Nothing else deploys the site.
+If a deploy fails (for example before the Cloudflare secrets were added), open the run in the *Actions* tab and
+choose *Re-run failed jobs*, or push any commit to `main`.
 
 ## One-time setup after leaving Lovable
 
