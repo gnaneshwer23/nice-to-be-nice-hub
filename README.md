@@ -3,7 +3,8 @@
 Website for Nice to be Nice CIO (registered charity 1213147), supporting education in The Gambia.
 Live at https://nicetobenice.org.uk once the domain is pointed at Cloudflare (see below).
 
-Stack: TanStack Start (React 19, Vite 8, Tailwind 4), deployed to **Cloudflare Workers** from **GitHub Actions**.
+Stack: TanStack Start (React 19, Vite 8, Tailwind 4), deployed to **Cloudflare Workers** by Cloudflare's Git
+integration (Workers Builds) on every push to `main`. GitHub Actions runs the checks.
 Newsletter signups, contact messages and supporter sign-in use a **Supabase** project owned by the charity.
 Donations are **Stripe Checkout** (one-off and monthly) with Stripe's billing portal for cancellations.
 
@@ -22,17 +23,22 @@ To test Stripe locally, export `STRIPE_SECRET_KEY=sk_test_...` in your shell bef
 
 ## How deploys work
 
-Every push to `main` runs `.github/workflows/deploy.yml`: type-check, tests and build, then `wrangler deploy`.
-Pull requests run the checks only. Nothing else deploys the site.
-If a deploy fails (for example before the Cloudflare secrets were added), open the run in the *Actions* tab and
-choose *Re-run failed jobs*, or push any commit to `main`.
+Cloudflare Workers Builds is connected to this GitHub repository. Every push to `main` is built and deployed by
+Cloudflare with its own credentials, so the repository holds no deploy secrets. Pull requests get a preview
+build from Cloudflare and run the checks in `.github/workflows/checks.yml` (type-check, tests, build).
+
+To see a deploy, open the Worker in the Cloudflare dashboard and look at *Deployments* or *Builds*.
 
 ## One-time setup after leaving Lovable
 
-1. **Cloudflare account and token.** Create a free Cloudflare account. In *My Profile → API Tokens* create a token
-   from the "Edit Cloudflare Workers" template. In the GitHub repo add two Actions secrets:
-   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (the account ID is on the Workers overview page).
-   The first push to `main` then publishes the site at `https://nice-to-be-nice.<your-subdomain>.workers.dev`.
+1. **Connect the repository to Cloudflare.** In the Cloudflare dashboard: *Workers & Pages → Create →
+   Import a repository*, authorise GitHub and choose `nice-to-be-nice-hub`. Settings:
+   - Project name: `nice-to-be-nice` (must match `name` in `wrangler.jsonc`)
+   - Production branch: `main`
+   - Build command: `bun run build`
+   - Deploy command: `npx wrangler deploy --config dist/server/wrangler.json`
+   - Root directory: leave empty
+   Save and deploy. The first build publishes the site at `https://nice-to-be-nice.<your-subdomain>.workers.dev`.
 
 2. **Stripe secret on the Worker.** The key must come from the **charity's** Stripe account: the price,
    product and billing-portal IDs in `src/lib/donations.ts` exist only there (check *Product catalogue* for

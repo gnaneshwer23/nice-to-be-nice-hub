@@ -1,5 +1,5 @@
 {
-  // Cloudflare Workers config. Deployed by .github/workflows/deploy.yml with `wrangler deploy`.
+  // Cloudflare Workers config. Deployed by Cloudflare Workers Builds (Git integration) on push to main.
   // `bun run build` (Nitro, cloudflare-module preset) merges this file into dist/server/wrangler.json and
   // adds the entry point and static-assets settings, so main/assets are not set here. Deploy from that file:
   //   bunx wrangler deploy --config dist/server/wrangler.json
