@@ -14,6 +14,7 @@ const groups: { title: string; people: P[] }[] = [
     { img: "john-buckels-2.webp", role: "Fundraising & Strategy Lead", name: "John Buckels", bio: "Joined in 2024 and crucial to our fundraising and strategy. A Senior Sales Director and scientist with 20+ years in genetics and infectious diseases." },
   ]},
   { title: "UK team", people: [
+    { img: "gnaneshwer-jadav.webp", role: "Senior Product Consultant", name: "Gnaneshwer Jadav", bio: "Looks after the charity's website, online donations and supporter tools, so giving is simple and secure and more of every pound reaches classrooms in The Gambia." },
     { img: "Richard-Manley.webp", role: "Co-Founder", name: "Richard Manley", bio: "Co-founded Nice to be Nice in 2013 after his first visit. Richard makes regular trips to hand-deliver school supplies, equipment and food." },
   ]},
   { title: "Gambia team", people: [
