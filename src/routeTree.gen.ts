@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DonateRouteImport } from './routes/donate'
+import { Route as DonationResultRouteImport } from './routes/donation-result'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SupportersRouteImport } from './routes/supporters'
@@ -38,6 +39,11 @@ const ContactRoute = ContactRouteImport.update({
 const DonateRoute = DonateRouteImport.update({
   id: '/donate',
   path: '/donate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DonationResultRoute = DonationResultRouteImport.update({
+  id: '/donation-result',
+  path: '/donation-result',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewsRoute = NewsRouteImport.update({
@@ -76,6 +82,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
+  '/donation-result': typeof DonationResultRoute
   '/news': typeof NewsRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/supporters': typeof SupportersRoute
@@ -88,6 +95,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
+  '/donation-result': typeof DonationResultRoute
   '/privacy': typeof PrivacyRoute
   '/supporters': typeof SupportersRoute
   '/team': typeof TeamRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
+  '/donation-result': typeof DonationResultRoute
   '/news': typeof NewsRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/supporters': typeof SupportersRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/donate'
+    | '/donation-result'
     | '/news'
     | '/privacy'
     | '/supporters'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/donate'
+    | '/donation-result'
     | '/privacy'
     | '/supporters'
     | '/team'
@@ -137,6 +148,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/donate'
+    | '/donation-result'
     | '/news'
     | '/privacy'
     | '/supporters'
@@ -150,6 +162,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   DonateRoute: typeof DonateRoute
+  DonationResultRoute: typeof DonationResultRoute
   NewsRoute: typeof NewsRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
   SupportersRoute: typeof SupportersRoute
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       path: '/donate'
       fullPath: '/donate'
       preLoaderRoute: typeof DonateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/donation-result': {
+      id: '/donation-result'
+      path: '/donation-result'
+      fullPath: '/donation-result'
+      preLoaderRoute: typeof DonationResultRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/news': {
@@ -248,6 +268,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   DonateRoute: DonateRoute,
+  DonationResultRoute: DonationResultRoute,
   NewsRoute: NewsRouteWithChildren,
   PrivacyRoute: PrivacyRoute,
   SupportersRoute: SupportersRoute,
