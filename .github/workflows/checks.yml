@@ -18,5 +18,33 @@ jobs:
       - run: bunx tsc --noEmit -p tsconfig.json
       - run: bun run test
       - run: bun run build
-      # Deploys are done by Cloudflare Workers Builds, connected to this repository in the
-      # Cloudflare dashboard: every push to main is built and deployed there (see README).
+
+  # Deploys are done by Cloudflare Workers Builds, which builds and deploys the Worker with
+  # Cloudflare's own credentials. Cloudflare normally starts a build itself on every push to
+  # main via its GitHub app; this job asks it to build the commit that just passed the checks,
+  # so deploys also work when that notification does not arrive. It needs one repository
+  # secret, CLOUDFLARE_API_TOKEN (an API token with "Workers Builds Configuration: Edit", or
+  # the "Edit Cloudflare Workers" template); without it the job prints a notice and does
+  # nothing. The account and trigger ids below are not secrets.
+  deploy:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_ACCOUNT_ID: 2fbbd53422e16367dc0faa8fd8c77945
+      CLOUDFLARE_BUILD_TRIGGER_ID: 0cc966a4-c4a7-46bb-a223-be602bf1617c
+    steps:
+      - name: Start a Cloudflare Workers build of this commit
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::CLOUDFLARE_API_TOKEN secret is not set; relying on Cloudflare's own GitHub integration to build this push."
+            exit 0
+          fi
+          response=$(curl -sS --fail-with-body -X POST \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"branch\":\"main\",\"commit_hash\":\"$GITHUB_SHA\"}" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/builds/triggers/$CLOUDFLARE_BUILD_TRIGGER_ID/builds")
+          echo "$response" | python3 -c 'import json,sys; d=json.load(sys.stdin); r=d.get("result") or {}; print("build", r.get("build_uuid"), r.get("status")) if d.get("success") else (print(d.get("errors")), sys.exit(1))'

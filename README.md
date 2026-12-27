@@ -28,10 +28,23 @@ Cloudflare Workers Builds is connected to this GitHub repository (Worker `nice-t
 Cloudflare with its own credentials, so the repository holds no deploy secrets. Pull requests run the checks
 in `.github/workflows/checks.yml` (type-check, tests, build).
 
-To see a deploy, open the Worker in the Cloudflare dashboard and look at *Deployments* or *Builds*. If a push
-to `main` does not start a build, the Cloudflare GitHub app is not installed on the repository: install it at
-https://github.com/apps/cloudflare-workers-and-pages and grant it `nice-to-be-nice-hub`, or start a build by
-hand from the Worker's *Builds* tab (*Retry* or *Deploy*).
+To see a deploy, open the Worker in the Cloudflare dashboard and look at *Deployments* or *Builds*.
+
+Two things start a build, and either is enough:
+
+- **Cloudflare's GitHub app.** When it is installed on the repository, Cloudflare builds every push to `main`
+  by itself. If pushes do not show up under *Builds*, open https://github.com/settings/installations, find
+  *Cloudflare Workers and Pages*, and make sure `nice-to-be-nice-hub` is in its repository access (install it
+  from https://github.com/apps/cloudflare-workers-and-pages if it is missing). Then reconnect the repository
+  in the Worker's *Settings → Build*.
+- **The GitHub Actions workflow.** After the checks pass on `main`, the `deploy` job in
+  `.github/workflows/checks.yml` asks Cloudflare to build that exact commit. It needs the repository secret
+  `CLOUDFLARE_API_TOKEN`: in Cloudflare go to *My Profile → API Tokens → Create Token*, use the
+  *Edit Cloudflare Workers* template (or a custom token with *Workers Builds Configuration: Edit*), then add
+  it under the repository's *Settings → Secrets and variables → Actions*. Without the secret the job only
+  prints a notice.
+
+A build can also be started by hand from the Worker's *Builds* tab (*Retry* or *Deploy*).
 
 ## One-time setup after leaving Lovable
 

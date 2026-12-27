@@ -1,7 +1,7 @@
 # Working on this repository
 
-- Hosted on Cloudflare Workers, deployed by Cloudflare Workers Builds (Git integration) on every push to `main`; GitHub Actions runs checks only (.github/workflows/checks.yml). Database and supporter sign-in are a Supabase project owned by the charity; payments are Stripe Checkout.
-- Secrets live only in Cloudflare Worker secrets, never in the repo or in GitHub. `.env` holds public values only.
+- Hosted on Cloudflare Workers, deployed by Cloudflare Workers Builds (Git integration) on every push to `main`; GitHub Actions runs the checks and then asks Cloudflare to build the passing commit (.github/workflows/checks.yml, needs the `CLOUDFLARE_API_TOKEN` repository secret; it only triggers, Cloudflare still does the build and deploy). Database and supporter sign-in are a Supabase project owned by the charity; payments are Stripe Checkout.
+- Runtime secrets (Stripe key) live only in Cloudflare Worker secrets, never in the repo. The only GitHub secret is `CLOUDFLARE_API_TOKEN`, used to start builds. `.env` holds public values only.
 - Schema changes go in `drizzle/migrations/` and are applied to the Supabase project (see README).
 - Never force-push `main`.
 
