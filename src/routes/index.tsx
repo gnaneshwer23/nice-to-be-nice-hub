@@ -83,10 +83,10 @@ function Home() {
   return (
     <Shell>
       {/* Hero */}
-      <section className="relative flex min-h-[88vh] items-end overflow-hidden">
+      <section className="relative flex min-h-[calc(100svh-5.5rem)] items-end overflow-hidden">
         <img src={A("9e6dc03793297614.webp")} alt="Gambian school children in uniform" className="absolute inset-0 h-full w-full object-cover" />
         <div className="hero-veil absolute inset-0" />
-        <div className="relative mx-auto w-full max-w-7xl px-6 pb-14 pt-40">
+        <div className="relative mx-auto w-full max-w-7xl px-6 pb-14 pt-20">
           <h1 className="animate-rise max-w-4xl text-5xl font-bold leading-[1.02] text-ink-foreground md:text-7xl lg:text-8xl">
             Education Unlocks <em className="font-medium text-sun">Success</em>
           </h1>
@@ -112,7 +112,7 @@ function Home() {
           {stats.map((s) => (
             <div key={s.l} className="flex flex-col-reverse">
               <dt className="mt-1 text-sm font-semibold text-foreground/80">{s.l}</dt>
-              <dd className="font-display text-4xl font-bold text-ink md:text-5xl"><AnimatedNumber value={s.n} /></dd>
+              <dd className="font-display text-3xl font-bold text-ink min-[360px]:text-4xl md:text-5xl"><AnimatedNumber value={s.n} /></dd>
             </div>
           ))}
         </dl>
