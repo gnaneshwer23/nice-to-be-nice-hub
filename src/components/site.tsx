@@ -15,7 +15,7 @@ export const socials = [
 
 const nav = [
   { to: "/about", l: "About" }, { to: "/team", l: "Team" }, { to: "/supporters", l: "Supporters" },
-  { to: "/news", l: "News" }, { to: "/donate", l: "Your donation" }, { to: "/contact", l: "Contact" },
+  { to: "/news", l: "News" }, { to: "/contact", l: "Contact" },
 ] as const;
 
 export function Btn({ href, children, variant = "solid" }: { href: string; children: ReactNode; variant?: "solid" | "ghost" | "light" }) {
@@ -61,14 +61,12 @@ export function Header() {
           </button>
         </div>
       </div>
-      {open && (
-        <nav id="mobile-menu" aria-label="Main" className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto border-t border-border bg-background px-4 pb-3 sm:px-6 lg:hidden">
-          {[{ to: "/", l: "Home" } as const, ...nav].map((n) => (
-            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} activeOptions={{ exact: n.to === "/" }}
-              className="flex h-14 items-center border-b border-border text-lg font-semibold last:border-b-0" activeProps={{ className: "text-primary" }}>{n.l}</Link>
-          ))}
-        </nav>
-      )}
+      <nav id="mobile-menu" hidden={!open} aria-label="Main" className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto border-t border-border bg-background px-4 pb-3 sm:px-6 lg:hidden">
+        {[{ to: "/", l: "Home" } as const, ...nav].map((n) => (
+          <Link key={n.to} to={n.to} onClick={() => setOpen(false)} activeOptions={{ exact: n.to === "/" }}
+            className="flex h-14 items-center border-b border-border text-lg font-semibold last:border-b-0" activeProps={{ className: "text-primary" }}>{n.l}</Link>
+        ))}
+      </nav>
     </header>
   );
 }
@@ -113,13 +111,12 @@ export function Footer() {
         </div>
         <nav aria-label="Explore">
           <h2 className={heading}>Explore</h2>
-          {[{ to: "/", l: "Home" } as const, ...nav.filter((n) => n.to !== "/donate" && n.to !== "/contact")].map((n) => (
+          {[{ to: "/", l: "Home" } as const, ...nav.filter((n) => n.to !== "/contact")].map((n) => (
             <Link key={n.to} to={n.to} className={link}>{n.l}</Link>
           ))}
         </nav>
         <nav aria-label="Get involved">
           <h2 className={heading}>Get involved</h2>
-          <Link to="/donate" className={link}>Your donation</Link>
           <a href={GOFUNDME} target="_blank" rel="noreferrer" className={link}>GoFundMe appeal</a>
           <Link to="/contact" className={link}>Contact us</Link>
         </nav>
