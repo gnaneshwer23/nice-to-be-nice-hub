@@ -20,7 +20,7 @@ function Privacy() {
   const mail = <a href={`mailto:${EMAIL}`} className="font-bold text-primary hover:underline">{EMAIL}</a>;
   return (
     <Shell>
-      <PageHero title={<>Your details, <em className="font-medium text-sun">kept safe.</em></>} img="/img/kids_with_supplies.jpg" />
+      <PageHero eyebrow="Privacy notice" title={<>Your details, <em className="font-medium text-sun">kept safe.</em></>} img="/img/kids_with_supplies.jpg" />
       <article className="mx-auto max-w-3xl px-6 py-20">
         <p className="text-lg leading-relaxed text-muted-foreground">
           Nice to be Nice CIO (registered charity no. 1213147, England &amp; Wales) is responsible for the personal details collected through this website. This notice explains what we collect, why, and your choices. Questions: {mail}.
