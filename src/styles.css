@@ -169,7 +169,10 @@
 @layer base {
   html { scroll-behavior: smooth; }
   body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+  p, blockquote { text-wrap: pretty; }
+  ::selection { background: var(--sun); color: var(--ink); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--river); outline-offset: 3px; }
 }
 @utility flag-stripe {
   background: linear-gradient(90deg, var(--accent) 0 33%, var(--river) 33% 66%, var(--primary) 66% 100%);

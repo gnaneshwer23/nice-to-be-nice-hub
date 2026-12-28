@@ -57,8 +57,7 @@ export function NewsletterSignup() {
     <section aria-labelledby="newsletter-title" className="bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-20 lg:grid-cols-[1fr_1.1fr]">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-sun">Supporter updates</p>
-          <h2 id="newsletter-title" className="mt-4 text-4xl font-bold leading-tight md:text-5xl">
+          <h2 id="newsletter-title" className="text-4xl font-bold leading-tight md:text-5xl">
             Good news, straight from the classroom.
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-primary-foreground/85">
