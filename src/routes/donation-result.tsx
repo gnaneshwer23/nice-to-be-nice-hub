@@ -21,7 +21,7 @@ function DonationResult() {
     queryFn: () => verify({ data: { sessionId: session_id ?? "", proof: proof ?? "" } }),
     enabled: Boolean(session_id && proof), retry: false, gcTime: 0, refetchOnWindowFocus: false,
   });
-  return <Shell><PageHero eyebrow="Your donation" title={<>Thank you for <em className="font-medium text-sun">caring.</em></>} img="/img/new-classroom-gambia-school.webp"/><section className="mx-auto max-w-3xl px-6 py-20" aria-live="polite">
+  return <Shell><PageHero title={<>Thank you for <em className="font-medium text-sun">caring.</em></>} img="/img/new-classroom-gambia-school.webp"/><section className="mx-auto max-w-3xl px-6 py-20" aria-live="polite">
     {!session_id || !proof ? <><h2 className="text-3xl font-bold">No donation to verify.</h2><p className="mt-4 text-muted-foreground">Start from our donation page to give securely through Stripe.</p></>
       : result.isPending ? <p>Checking your donation with Stripe…</p>
       : result.isError ? <><h2 className="text-3xl font-bold">We couldn’t verify your donation.</h2><p className="mt-4 text-muted-foreground">Please check your Stripe receipt before donating again. If you need help, email hello@nicetobenice.org.uk.</p><button type="button" className="mt-5 font-bold text-primary underline" onClick={() => void result.refetch()}>Check again</button></>

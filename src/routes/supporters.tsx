@@ -22,7 +22,7 @@ const sponsors = [
 function Supporters() {
   return (
     <Shell>
-      <PageHero eyebrow="Our partners" title={<>Kindness, <em className="font-medium text-sun">multiplied.</em></>} img="/img/new-classroom-gambia-school.webp" />
+      <PageHero title={<>Kindness, <em className="font-medium text-sun">multiplied.</em></>} img="/img/new-classroom-gambia-school.webp" />
       <section className="mx-auto max-w-7xl px-6 py-24">
         <h2 className="text-4xl font-bold md:text-5xl">Fundraising partners</h2>
         <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">

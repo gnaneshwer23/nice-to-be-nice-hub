@@ -28,12 +28,11 @@ const facts = [
 function About() {
   return (
     <Shell>
-      <PageHero eyebrow="About us" title={<>Small acts of kindness, <em className="font-medium text-sun">big change.</em></>} img="/img/kids_with_supplies.jpg" />
+      <PageHero title={<>Small acts of kindness, <em className="font-medium text-sun">big change.</em></>} img="/img/kids_with_supplies.jpg" />
 
       <section className="mx-auto grid max-w-7xl gap-16 px-6 py-24 lg:grid-cols-2">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">Overview</p>
-          <h2 className="mt-4 text-4xl font-bold md:text-5xl">A charity rooted in kindness.</h2>
+          <h2 className="text-4xl font-bold md:text-5xl">A charity rooted in kindness.</h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
             <strong className="text-foreground">Nice to be Nice CIO</strong> is a registered charity (no. 1213147) with the Charity Commission for England and Wales. We improve access to education in The Gambia by partnering with schools and communities to provide classrooms, teacher training, school equipment, electricity and clean water.
           </p>
@@ -46,8 +45,7 @@ function About() {
         <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2">
           <img src="/img/nicecover.jpg" alt="The early days at Badumeh school" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft" />
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">The beginning</p>
-            <h2 className="mt-4 text-4xl font-bold md:text-5xl">It started with a box of crayons.</h2>
+            <h2 className="text-4xl font-bold md:text-5xl">It started with a box of crayons.</h2>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
               On a trip to The Gambia in 2013, two British travellers stopped on the highway to give crayons to a few school children. Within minutes they were surrounded. They had stumbled upon Badumeh Lower Basic School — founded that very same year.
             </p>
@@ -59,7 +57,7 @@ function About() {
       </section>
 
       <section className="mx-auto max-w-7xl px-6 py-24">
-        <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">Our values</p>
+        <p className="text-base font-bold text-primary">Our values</p>
         <h2 className="mt-4 max-w-2xl text-4xl font-bold md:text-5xl">Because it really is nice to be nice.</h2>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {values.map(([t, d]) => (
@@ -70,7 +68,7 @@ function About() {
           ))}
         </div>
         <div className="mt-16 rounded-3xl border border-border p-8 md:p-12">
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent">Our charitable objects</p>
+          <p className="text-base font-bold text-accent">Our charitable objects</p>
           <p className="mt-4 font-display text-2xl leading-snug md:text-3xl">
             To prevent and relieve poverty and to advance the education of pupils in The Gambia, by assisting in the provision of facilities, resources, equipment and funding.
           </p>
@@ -80,7 +78,7 @@ function About() {
       <section className="bg-sun py-24 text-foreground">
         <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">About The Gambia</p>
+            <p className="text-base font-bold text-ink">About The Gambia</p>
             <h2 className="mt-4 text-4xl font-bold md:text-5xl">The smiling coast of Africa.</h2>
             <ul className="mt-8 grid gap-4">
               {facts.map((f) => (

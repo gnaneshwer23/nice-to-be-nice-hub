@@ -158,7 +158,7 @@ function Donate() {
                 <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, (currentAppeal.raised / currentAppeal.target) * 100)}%` }} />
               </div>
               <p className="mt-3 text-sm font-semibold">{currentAppeal.donors} people have given.{currentAppeal.raised >= currentAppeal.target ? " Target reached." : ""}</p>
-              <p className="mt-1 text-xs text-foreground/70">Figures as at {currentAppeal.updated}. The live total is on the appeal page.</p>
+              <p className="mt-1 text-sm text-foreground/70">Figures as at {currentAppeal.updated}. The live total is on the appeal page.</p>
             </div>
             <div className="mt-8 flex flex-wrap gap-4">
               <Btn href="#give">Give by card</Btn>

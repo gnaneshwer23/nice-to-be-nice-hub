@@ -240,7 +240,7 @@ function Home() {
 
       {/* Supporters */}
       <section className="py-20">
-        <p className="text-center text-xs font-bold uppercase tracking-[0.3em] text-muted-foreground">Proudly supported by</p>
+        <p className="text-center text-base font-bold text-muted-foreground">Proudly supported by</p>
         <div className="partner-reel mt-10 overflow-hidden">
           <div className="animate-marquee flex w-max items-center">
             {[false, true].map((duplicate) => (

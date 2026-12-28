@@ -18,10 +18,11 @@ const nav = [
   { to: "/news", l: "News" }, { to: "/contact", l: "Contact" },
 ] as const;
 
-export function Btn({ href, children, variant = "solid" }: { href: string; children: ReactNode; variant?: "solid" | "ghost" | "light" }) {
+export function Btn({ href, children, variant = "solid" }: { href: string; children: ReactNode; variant?: "solid" | "ghost" | "light" | "outline" }) {
   const v = {
-    solid: "bg-accent text-accent-foreground hover:bg-sun",
+    solid: "bg-accent text-accent-foreground hover:bg-sun hover:text-ink",
     ghost: "border border-ink-foreground/40 text-ink-foreground hover:bg-ink-foreground/10",
+    outline: "border border-foreground/40 text-foreground hover:bg-foreground/10",
     light: "bg-primary text-primary-foreground hover:bg-ink",
   }[variant];
   const cls = `inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold tracking-wide transition-colors ${v}`;
@@ -71,13 +72,13 @@ export function Header() {
   );
 }
 
-export function PageHero({ eyebrow, title, img }: { eyebrow: string; title: ReactNode; img: string }) {
+export function PageHero({ eyebrow, title, img }: { eyebrow?: string; title: ReactNode; img: string }) {
   return (
     <section className="relative flex min-h-[52vh] items-end overflow-hidden">
       <img src={img} alt="" className="absolute inset-0 h-full w-full object-cover" />
       <div className="hero-veil absolute inset-0" />
       <div className="relative mx-auto w-full max-w-7xl px-6 pb-14 pt-24">
-        <p className="animate-rise mb-4 text-xs font-bold uppercase tracking-[0.3em] text-sun">{eyebrow}</p>
+        {eyebrow && <p className="animate-rise mb-4 text-base font-bold text-sun">{eyebrow}</p>}
         <h1 className="animate-rise max-w-4xl text-5xl font-bold leading-[1.05] text-ink-foreground md:text-7xl">{title}</h1>
       </div>
     </section>
