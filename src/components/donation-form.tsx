@@ -8,10 +8,11 @@ import { createMonthlyDonation, createOneOffDonation, manageMonthlyDonation } fr
 import { poundsToPence, type DonationInput } from "@/lib/donations";
 import { useSupporter, SupporterSignIn, SupporterSignOut } from "./supporter-auth";
 
-export function DonationForm({ initialFrequency = "once", canceled = false }: { initialFrequency?: "once" | "monthly"; canceled?: boolean }) {
+export function DonationForm({ initialFrequency = "once", initialAmount = "10", canceled = false }: { initialFrequency?: "once" | "monthly"; initialAmount?: string; canceled?: boolean }) {
   const [frequency, setFrequency] = useState<DonationInput["frequency"]>(initialFrequency);
-  const [choice, setChoice] = useState("10");
-  const [custom, setCustom] = useState("");
+  const preset = ["5", "10", "15"].includes(initialAmount);
+  const [choice, setChoice] = useState(preset ? initialAmount : "custom");
+  const [custom, setCustom] = useState(preset ? "" : initialAmount);
   const [validation, setValidation] = useState("");
   const { user, ready } = useSupporter();
   const once = useServerFn(createOneOffDonation);
@@ -33,14 +34,13 @@ export function DonationForm({ initialFrequency = "once", canceled = false }: { 
     checkout.mutate({ amount, frequency, requestId: crypto.randomUUID() });
   }
   return <div className="rounded-3xl bg-card p-6 text-foreground shadow-soft sm:p-10">
-    <div className="flex items-center gap-3"><Heart className="size-7 text-primary" aria-hidden="true"/><h3 className="font-display text-3xl font-bold">Make a difference.</h3></div>
-    <p className="mt-3 text-muted-foreground">Choose your gift. Every pound supports education in The Gambia.</p>
-    {canceled && <p role="status" className="mt-5 rounded-xl bg-secondary p-4 text-sm">You left checkout before completing your donation. You can try again below.</p>}
-    <form onSubmit={submit} className="mt-7 space-y-6">
+    <div className="flex items-center gap-3"><Heart className="size-7 text-primary" aria-hidden="true"/><h2 className="font-display text-3xl font-bold">Make your gift</h2></div>
+        {canceled && <p role="status" className="mt-5 rounded-xl bg-secondary p-4 text-sm">You left checkout before completing your donation. You can try again below.</p>}
+    <form onSubmit={submit} className="mt-6 space-y-6">
       <fieldset disabled={checkout.isPending || portal.isPending}>
         <legend className="mb-3 text-sm font-bold">How often would you like to give?</legend>
         <div className="grid grid-cols-2 gap-3">
-          {(["once", "monthly"] as const).map(value => <label key={value} className={`cursor-pointer rounded-xl border-2 p-4 text-center text-sm font-bold ${frequency === value ? "border-primary bg-secondary text-primary" : "border-border"}`}>
+          {(["once", "monthly"] as const).map(value => <label key={value} className={`cursor-pointer rounded-xl border-2 p-4 text-center text-sm font-bold transition-colors hover:border-primary has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 ${frequency === value ? "border-primary bg-secondary text-primary" : "border-border"}`}>
             <input type="radio" name="frequency" value={value} checked={frequency === value} onChange={() => { setFrequency(value); checkout.reset(); }} className="sr-only"/>
             {value === "once" ? "One-off" : "Monthly"}
           </label>)}
@@ -48,16 +48,16 @@ export function DonationForm({ initialFrequency = "once", canceled = false }: { 
       </fieldset>
       <fieldset disabled={checkout.isPending || portal.isPending}>
         <legend className="mb-3 text-sm font-bold">Your donation amount (GBP)</legend>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {["5", "10", "15", "custom"].map(value => <label key={value} className={`cursor-pointer rounded-xl border-2 px-3 py-4 text-center font-bold ${choice === value ? "border-primary bg-secondary text-primary" : "border-border"}`}>
+        <div className="grid grid-cols-4 gap-2 sm:gap-3">
+          {["5", "10", "15", "custom"].map(value => <label key={value} className={`cursor-pointer rounded-xl border-2 px-1 py-4 text-center text-lg font-bold transition-colors hover:border-primary has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 ${choice === value ? "border-primary bg-secondary text-primary" : "border-border"}`}>
             <input type="radio" name="amount" value={value} checked={choice === value} onChange={() => { setChoice(value); setValidation(""); checkout.reset(); }} className="sr-only"/>
-            {value === "custom" ? "Other amount" : `£${value}`}
+            {value === "custom" ? "Other" : `£${value}`}
           </label>)}
         </div>
-        {choice === "custom" && <div className="mt-4"><label htmlFor="custom-donation" className="text-sm font-bold">Your own amount (£)</label><input id="custom-donation" inputMode="decimal" value={custom} onChange={event => setCustom(event.target.value)} placeholder="e.g. 20.00" className="mt-2 w-full rounded-xl border border-border bg-background px-4 py-3" aria-describedby="custom-hint"/><p id="custom-hint" className="mt-2 text-xs text-muted-foreground">Minimum £1. Your gift is charged in pounds.</p></div>}
+        {choice === "custom" && <div className="mt-4"><label htmlFor="custom-donation" className="text-sm font-bold">Your own amount (£)</label><input id="custom-donation" autoFocus inputMode="decimal" value={custom} onChange={event => setCustom(event.target.value)} placeholder="e.g. 20.00" className="mt-2 w-full rounded-xl border border-border bg-background px-4 py-3" aria-describedby="custom-hint"/><p id="custom-hint" className="mt-2 text-xs text-muted-foreground">Minimum £1. Your gift is charged in pounds.</p></div>}
       </fieldset>
       {frequency === "monthly" && <p className="rounded-xl bg-secondary p-4 text-sm leading-relaxed">Your chosen amount will be charged today and every month until you cancel. Sign in here any time and choose “Manage monthly giving” to cancel before your next payment.</p>}
-      {frequency === "monthly" && !user ? <div className="space-y-4"><p className="text-sm font-bold">{ready ? "Sign in to start and manage monthly giving." : "Checking your sign-in…"}</p>{ready && <SupporterSignIn/>}</div> : <Button type="submit" disabled={checkout.isPending || portal.isPending || !ready} className="h-14 w-full rounded-full text-base font-bold">
+      {frequency === "monthly" && !user ? <div className="space-y-4"><p className="text-sm font-bold">{ready ? "Sign in to start and manage monthly giving." : "Checking your sign-in…"}</p>{ready && <SupporterSignIn amount={amount ? amount / 100 : undefined}/>}</div> : <Button type="submit" disabled={checkout.isPending || portal.isPending || !ready} className="h-14 w-full rounded-full text-base font-bold">
         <LockKeyhole aria-hidden="true"/>{checkout.isPending ? "Opening Stripe…" : amount ? `Donate £${(amount / 100).toFixed(amount % 100 ? 2 : 0)}${frequency === "monthly" ? " monthly" : " now"}` : "Donate now"}
       </Button>}
       {(validation || checkout.error) && <p role="alert" className="text-sm text-destructive">{validation || (checkout.error instanceof Error ? checkout.error.message : "Your donation couldn't be started. Please try again.")}</p>}
