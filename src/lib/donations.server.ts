@@ -100,7 +100,7 @@ export async function createDonation(data: DonationInput, origin: string, suppor
     mode: data.frequency === "monthly" ? "subscription" : "payment",
     "line_items[0][price]": price, "line_items[0][quantity]": "1",
     success_url: `${base}/donation-result?session_id={CHECKOUT_SESSION_ID}&proof=${proof}`,
-    cancel_url: `${base}/donate?canceled=1&frequency=${data.frequency}#give`,
+    cancel_url: `${base}/donate?canceled=1&frequency=${data.frequency}&amount=${data.amount / 100}#give`,
     "metadata[ntbn_donation]": "1", "metadata[ntbn_proof]": proof,
     "metadata[ntbn_frequency]": data.frequency, "automatic_tax[enabled]": "false",
     "custom_text[submit][message]": data.frequency === "monthly"

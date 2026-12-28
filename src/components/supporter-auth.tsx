@@ -32,12 +32,12 @@ export function SupporterProvider({ children }: { children: ReactNode }) {
 
 const googleSignInEnabled = import.meta.env["VITE_ENABLE_GOOGLE_SIGN_IN"] === "true";
 
-export function SupporterSignIn() {
+export function SupporterSignIn({ amount }: { amount?: number | undefined }) {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
-  const redirectTo = () => `${window.location.origin}/donate?frequency=monthly`;
+  const redirectTo = () => `${window.location.origin}/donate?frequency=monthly${amount ? `&amount=${amount}` : ""}`;
 
   async function sendLink() {
     const address = email.trim().toLowerCase();

@@ -8,10 +8,11 @@ import { createMonthlyDonation, createOneOffDonation, manageMonthlyDonation } fr
 import { poundsToPence, type DonationInput } from "@/lib/donations";
 import { useSupporter, SupporterSignIn, SupporterSignOut } from "./supporter-auth";
 
-export function DonationForm({ initialFrequency = "once", initialAmount = "10", canceled = false }: { initialFrequency?: "once" | "monthly"; initialAmount?: "5" | "10" | "15"; canceled?: boolean }) {
+export function DonationForm({ initialFrequency = "once", initialAmount = "10", canceled = false }: { initialFrequency?: "once" | "monthly"; initialAmount?: string; canceled?: boolean }) {
   const [frequency, setFrequency] = useState<DonationInput["frequency"]>(initialFrequency);
-  const [choice, setChoice] = useState<string>(initialAmount);
-  const [custom, setCustom] = useState("");
+  const preset = ["5", "10", "15"].includes(initialAmount);
+  const [choice, setChoice] = useState(preset ? initialAmount : "custom");
+  const [custom, setCustom] = useState(preset ? "" : initialAmount);
   const [validation, setValidation] = useState("");
   const { user, ready } = useSupporter();
   const once = useServerFn(createOneOffDonation);
@@ -56,7 +57,7 @@ export function DonationForm({ initialFrequency = "once", initialAmount = "10", 
         {choice === "custom" && <div className="mt-4"><label htmlFor="custom-donation" className="text-sm font-bold">Your own amount (£)</label><input id="custom-donation" autoFocus inputMode="decimal" value={custom} onChange={event => setCustom(event.target.value)} placeholder="e.g. 20.00" className="mt-2 w-full rounded-xl border border-border bg-background px-4 py-3" aria-describedby="custom-hint"/><p id="custom-hint" className="mt-2 text-xs text-muted-foreground">Minimum £1. Your gift is charged in pounds.</p></div>}
       </fieldset>
       {frequency === "monthly" && <p className="rounded-xl bg-secondary p-4 text-sm leading-relaxed">Your chosen amount will be charged today and every month until you cancel. Sign in here any time and choose “Manage monthly giving” to cancel before your next payment.</p>}
-      {frequency === "monthly" && !user ? <div className="space-y-4"><p className="text-sm font-bold">{ready ? "Sign in to start and manage monthly giving." : "Checking your sign-in…"}</p>{ready && <SupporterSignIn/>}</div> : <Button type="submit" disabled={checkout.isPending || portal.isPending || !ready} className="h-14 w-full rounded-full text-base font-bold">
+      {frequency === "monthly" && !user ? <div className="space-y-4"><p className="text-sm font-bold">{ready ? "Sign in to start and manage monthly giving." : "Checking your sign-in…"}</p>{ready && <SupporterSignIn amount={amount ? amount / 100 : undefined}/>}</div> : <Button type="submit" disabled={checkout.isPending || portal.isPending || !ready} className="h-14 w-full rounded-full text-base font-bold">
         <LockKeyhole aria-hidden="true"/>{checkout.isPending ? "Opening Stripe…" : amount ? `Donate £${(amount / 100).toFixed(amount % 100 ? 2 : 0)}${frequency === "monthly" ? " monthly" : " now"}` : "Donate now"}
       </Button>}
       {(validation || checkout.error) && <p role="alert" className="text-sm text-destructive">{validation || (checkout.error instanceof Error ? checkout.error.message : "Your donation couldn't be started. Please try again.")}</p>}

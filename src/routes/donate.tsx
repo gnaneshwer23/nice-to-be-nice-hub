@@ -3,16 +3,19 @@ import { BadgeCheck, LockKeyhole, Repeat } from "lucide-react";
 import { Btn, GOFUNDME, Shell, meta } from "@/components/site";
 import { DonationForm } from "@/components/donation-form";
 import { SupporterProvider } from "@/components/supporter-auth";
+import { currentAppeal } from "@/data/news";
+import { poundsToPence } from "@/lib/donations";
 
-type DonateSearch = { canceled?: boolean; frequency?: "once" | "monthly"; amount?: 5 | 10 | 15 };
+type DonateSearch = { canceled?: boolean; frequency?: "once" | "monthly"; amount?: number | undefined };
 
 export const Route = createFileRoute("/donate")({
   // Stripe sends supporters back here after a cancelled checkout or the billing portal.
   validateSearch: (search: Record<string, unknown>): DonateSearch => ({
     ...(search["canceled"] === "1" || search["canceled"] === 1 || search["canceled"] === true ? { canceled: true } : {}),
     ...(search["frequency"] === "monthly" || search["frequency"] === "once" ? { frequency: search["frequency"] } : {}),
-    // The home page's quick-give buttons preselect an amount.
-    ...([5, 10, 15].includes(Number(search["amount"])) ? { amount: Number(search["amount"]) as 5 | 10 | 15 } : {}),
+    // Preselected by the home page's quick-give buttons, and carried back after sign-in or a cancelled checkout.
+    // Set even when invalid: the router would otherwise pass the raw value through.
+    amount: poundsToPence(String(search["amount"] ?? "")) ? Number(search["amount"]) : undefined,
   }),
   head: () => meta(
     "Where your donation goes",
@@ -73,24 +76,28 @@ function Donate() {
       <section id="give" className="relative scroll-mt-6 overflow-hidden text-ink-foreground">
         <img src="/img/new-classroom-gambia-school.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-ink/80" />
-        <div className="relative mx-auto grid max-w-7xl items-start gap-10 px-6 pb-20 pt-36 md:pt-40 lg:grid-cols-[1fr_minmax(0,34rem)] lg:gap-16">
-          <div className="lg:pt-6">
+        <div className="relative mx-auto grid max-w-7xl items-start gap-10 px-6 pb-20 pt-36 md:pt-40 lg:grid-cols-[1fr_minmax(0,34rem)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-8">
+          <div className="lg:col-start-1 lg:row-start-1 lg:pt-6">
             <h1 className="text-5xl font-bold leading-[1.05] md:text-6xl lg:text-7xl">Where every <em className="font-medium text-sun">pound</em> goes.</h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink-foreground/90">
               Classrooms, meals, uniforms, books, laptops, water and power for schools in The Gambia.
             </p>
-            <ul className="mt-8 hidden gap-4 lg:grid">
+          </div>
+          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <SupporterProvider>
+            <DonationForm key={`${frequency ?? "once"}-${amount ?? 10}`} initialFrequency={frequency ?? "once"} initialAmount={String(amount ?? 10)} canceled={canceled ?? false} />
+          </SupporterProvider>
+          </div>
+          <div className="lg:col-start-1 lg:row-start-2">
+            <ul className="grid gap-4">
               {assurances.map(({ Icon, t }) => (
                 <li key={t} className="flex items-center gap-3"><Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-sun" />{t}</li>
               ))}
             </ul>
-            <p className="mt-8 hidden text-sm text-ink-foreground/85 lg:block">
+            <p className="mt-8 text-sm text-ink-foreground/85">
               Want to name an appeal for your gift? <a href="mailto:hello@nicetobenice.org.uk" className="font-bold text-sun underline underline-offset-4">Email our team</a>.
             </p>
           </div>
-          <SupporterProvider>
-            <DonationForm key={`${frequency ?? "once"}-${amount ?? 10}`} initialFrequency={frequency ?? "once"} initialAmount={String(amount ?? 10) as "5" | "10" | "15"} canceled={canceled ?? false} />
-          </SupporterProvider>
         </div>
       </section>
 
@@ -138,25 +145,27 @@ function Donate() {
       <section className="bg-sun py-24 text-foreground">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-2">
           <div>
-            <h2 className="text-4xl font-bold leading-tight md:text-5xl">Appeal running now: resources for Badumeh School.</h2>
+            <h2 className="text-4xl font-bold leading-tight md:text-5xl">Appeal running now: {currentAppeal.title}.</h2>
             <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-foreground/85">
               Badumeh Lower Basic School is where this charity began: the school two travellers found on the highway in 2013. This appeal buys the resources its pupils still go without.
             </p>
             <div className="mt-8 max-w-md">
               <p className="flex flex-wrap items-baseline gap-x-3">
-                <span className="font-display text-5xl font-bold text-ink">£4,192</span>
-                <span className="font-semibold">raised of a £4,000 target</span>
+                <span className="font-display text-5xl font-bold text-ink">£{currentAppeal.raised.toLocaleString("en-GB")}</span>
+                <span className="font-semibold">raised of a £{currentAppeal.target.toLocaleString("en-GB")} target</span>
               </p>
-              <div aria-hidden="true" className="mt-4 h-3 rounded-full bg-primary" />
-              <p className="mt-3 text-sm font-semibold">43 people have given. Target reached.</p>
-              <p className="mt-1 text-xs text-foreground/70">Figures as at November 2026. The live total is on the appeal page.</p>
+              <div aria-hidden="true" className="mt-4 h-3 overflow-hidden rounded-full bg-ink/15">
+                <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, (currentAppeal.raised / currentAppeal.target) * 100)}%` }} />
+              </div>
+              <p className="mt-3 text-sm font-semibold">{currentAppeal.donors} people have given.{currentAppeal.raised >= currentAppeal.target ? " Target reached." : ""}</p>
+              <p className="mt-1 text-xs text-foreground/70">Figures as at {currentAppeal.updated}. The live total is on the appeal page.</p>
             </div>
             <div className="mt-8 flex flex-wrap gap-4">
               <Btn href="#give">Give by card</Btn>
               <Btn href={GOFUNDME} variant="light">Give on GoFundMe</Btn>
             </div>
           </div>
-          <img src="/img/nicecover.jpg" alt="Children at Badumeh School" loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft" />
+          <img src={currentAppeal.img} alt="Children at Badumeh School" loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft" />
         </div>
       </section>
 
