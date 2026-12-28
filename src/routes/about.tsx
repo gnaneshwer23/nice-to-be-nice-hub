@@ -57,7 +57,8 @@ function About() {
       </section>
 
       <section className="mx-auto max-w-7xl px-6 py-24">
-        <h2 className="max-w-2xl text-4xl font-bold md:text-5xl">Because it really is nice to be nice.</h2>
+        <p className="text-base font-bold text-primary">Our values</p>
+        <h2 className="mt-4 max-w-2xl text-4xl font-bold md:text-5xl">Because it really is nice to be nice.</h2>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {values.map(([t, d]) => (
             <div key={t} className="rounded-3xl bg-card p-8 shadow-soft">
