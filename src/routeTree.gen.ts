@@ -16,7 +16,6 @@ import { Route as DonateRouteImport } from './routes/donate'
 import { Route as DonationResultRouteImport } from './routes/donation-result'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SupportersRouteImport } from './routes/supporters'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as ApiHealthRouteImport } from './routes/api.health'
@@ -58,11 +57,6 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ShopRoute = ShopRouteImport.update({
-  id: '/shop',
-  path: '/shop',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SupportersRoute = SupportersRouteImport.update({
   id: '/supporters',
   path: '/supporters',
@@ -97,7 +91,6 @@ export interface FileRoutesByFullPath {
   '/donation-result': typeof DonationResultRoute
   '/news': typeof NewsRouteWithChildren
   '/privacy': typeof PrivacyRoute
-  '/shop': typeof ShopRoute
   '/supporters': typeof SupportersRoute
   '/team': typeof TeamRoute
   '/api/health': typeof ApiHealthRoute
@@ -111,7 +104,6 @@ export interface FileRoutesByTo {
   '/donate': typeof DonateRoute
   '/donation-result': typeof DonationResultRoute
   '/privacy': typeof PrivacyRoute
-  '/shop': typeof ShopRoute
   '/supporters': typeof SupportersRoute
   '/team': typeof TeamRoute
   '/api/health': typeof ApiHealthRoute
@@ -127,7 +119,6 @@ export interface FileRoutesById {
   '/donation-result': typeof DonationResultRoute
   '/news': typeof NewsRouteWithChildren
   '/privacy': typeof PrivacyRoute
-  '/shop': typeof ShopRoute
   '/supporters': typeof SupportersRoute
   '/team': typeof TeamRoute
   '/api/health': typeof ApiHealthRoute
@@ -144,7 +135,6 @@ export interface FileRouteTypes {
     | '/donation-result'
     | '/news'
     | '/privacy'
-    | '/shop'
     | '/supporters'
     | '/team'
     | '/api/health'
@@ -158,7 +148,6 @@ export interface FileRouteTypes {
     | '/donate'
     | '/donation-result'
     | '/privacy'
-    | '/shop'
     | '/supporters'
     | '/team'
     | '/api/health'
@@ -173,7 +162,6 @@ export interface FileRouteTypes {
     | '/donation-result'
     | '/news'
     | '/privacy'
-    | '/shop'
     | '/supporters'
     | '/team'
     | '/api/health'
@@ -189,7 +177,6 @@ export interface RootRouteChildren {
   DonationResultRoute: typeof DonationResultRoute
   NewsRoute: typeof NewsRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
-  ShopRoute: typeof ShopRoute
   SupportersRoute: typeof SupportersRoute
   TeamRoute: typeof TeamRoute
   ApiHealthRoute: typeof ApiHealthRoute
@@ -244,13 +231,6 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/shop': {
-      id: '/shop'
-      path: '/shop'
-      fullPath: '/shop'
-      preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/supporters': {
@@ -311,7 +291,6 @@ const rootRouteChildren: RootRouteChildren = {
   DonationResultRoute: DonationResultRoute,
   NewsRoute: NewsRouteWithChildren,
   PrivacyRoute: PrivacyRoute,
-  ShopRoute: ShopRoute,
   SupportersRoute: SupportersRoute,
   TeamRoute: TeamRoute,
   ApiHealthRoute: ApiHealthRoute,
