@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 
 export const DONATE = "/donate";
@@ -32,6 +32,13 @@ export function Btn({ href, children, variant = "solid" }: { href: string; child
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    // Close the phone menu once the desktop navigation takes over, so it doesn't reappear later.
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const close = () => { if (desktop.matches) setOpen(false); };
+    desktop.addEventListener("change", close);
+    return () => desktop.removeEventListener("change", close);
+  }, []);
   const pill = "inline-flex h-11 items-center justify-center gap-2 rounded-full text-sm font-bold transition-colors";
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
