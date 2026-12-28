@@ -73,10 +73,10 @@ function Donate() {
   return (
     <Shell>
       {/* Heading and donation form share the first screen */}
-      <section id="give" className="relative scroll-mt-6 overflow-hidden text-ink-foreground">
+      <section id="give" className="relative scroll-mt-20 overflow-hidden text-ink-foreground">
         <img src="/img/new-classroom-gambia-school.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-ink/80" />
-        <div className="relative mx-auto grid max-w-7xl items-start gap-10 px-6 pb-20 pt-36 md:pt-40 lg:grid-cols-[1fr_minmax(0,34rem)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-8">
+        <div className="relative mx-auto grid max-w-7xl items-start gap-10 px-6 pb-20 pt-10 md:pt-14 lg:grid-cols-[1fr_minmax(0,34rem)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-8">
           <div className="lg:col-start-1 lg:row-start-1 lg:pt-6">
             <h1 className="text-5xl font-bold leading-[1.05] md:text-6xl lg:text-7xl">Where every <em className="font-medium text-sun">pound</em> goes.</h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink-foreground/90">
@@ -103,7 +103,7 @@ function Donate() {
 
       {/* How a gift travels */}
       <section className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-2">
-        <div className="self-start lg:sticky lg:top-10">
+        <div className="self-start lg:sticky lg:top-28">
           <h2 className="text-4xl font-bold leading-tight md:text-5xl">Your gift becomes something you can stand in.</h2>
           <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-muted-foreground">
             We don't raise money for a general fund. Every appeal is a specific thing a school has asked for, and we only buy what the school has told us it needs.

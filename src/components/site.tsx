@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
+import { Menu, X } from "lucide-react";
 
 export const DONATE = "/donate";
+const LOGO = "/img/nice-to-be-nice-logo.png";
 export const GOFUNDME = "https://www.gofundme.com/f/the-children-at-badumeh-school-the-gambia";
 export const EMAIL = "hello@nicetobenice.org.uk";
 
@@ -30,44 +32,46 @@ export function Btn({ href, children, variant = "solid" }: { href: string; child
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const pill = "inline-flex h-11 items-center justify-center gap-2 rounded-full text-sm font-bold transition-colors";
   return (
-    <>
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
       <div className="flag-stripe h-1.5" />
-      <header className="absolute inset-x-0 top-1.5 z-30">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
-          <Link to="/" aria-label="Nice to be Nice — home" className="rounded-2xl bg-card p-1.5 shadow-soft">
-            <img src="/img/nice-to-be-nice-logo.jpg" alt="Nice to be Nice" className="h-16 w-16 rounded-xl object-contain md:h-20 md:w-20" />
-          </Link>
-          <nav className="hidden items-center gap-7 md:flex">
-            {nav.map((n) => (
-              <Link key={n.to} to={n.to} className="text-sm font-medium text-ink-foreground/85 hover:text-sun" activeProps={{ className: "text-sun" }}>{n.l}</Link>
-            ))}
-            <Btn href={DONATE}>Donate</Btn>
-          </nav>
-          <button aria-expanded={open} aria-label="Menu" onClick={() => setOpen(!open)}
-            className="rounded-full border border-ink-foreground/40 px-4 py-2 text-sm text-ink-foreground md:hidden">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+        <Link to="/" aria-label="Nice to be Nice — home" onClick={() => setOpen(false)} className="shrink-0">
+          <img src={LOGO} alt="Nice to be Nice" width={280} height={270} className="h-16 w-auto" />
+        </Link>
+        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+          {nav.map((n) => (
+            <Link key={n.to} to={n.to} className="border-b-2 border-transparent py-2 text-[0.95rem] font-semibold text-foreground hover:text-primary" activeProps={{ className: "!border-primary !text-primary" }}>{n.l}</Link>
+          ))}
+          <Link to={DONATE} className={`${pill} px-5 bg-accent text-accent-foreground hover:bg-ink`}>Donate</Link>
+        </nav>
+        <div className="flex items-center gap-2 lg:hidden">
+          <Link to={DONATE} onClick={() => setOpen(false)} className={`${pill} w-24 bg-accent text-accent-foreground sm:w-28`}>Donate</Link>
+          <button type="button" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)} className={`${pill} w-24 border-2 border-foreground/25 text-foreground sm:w-28`}>
+            {open ? <X aria-hidden="true" className="h-4 w-4" /> : <Menu aria-hidden="true" className="h-4 w-4" />}
             {open ? "Close" : "Menu"}
           </button>
         </div>
-        {open && (
-          <div className="mx-4 rounded-2xl bg-card p-6 shadow-soft md:hidden">
-            {[{ to: "/", l: "Home" } as const, ...nav].map((n) => (
-              <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="block py-3 font-display text-xl">{n.l}</Link>
-            ))}
-            <div className="pt-4"><Btn href={DONATE}>Donate now</Btn></div>
-          </div>
-        )}
-      </header>
-    </>
+      </div>
+      {open && (
+        <nav id="mobile-menu" aria-label="Main" className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto border-t border-border bg-background px-4 pb-3 sm:px-6 lg:hidden">
+          {[{ to: "/", l: "Home" } as const, ...nav].map((n) => (
+            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} activeOptions={{ exact: n.to === "/" }}
+              className="flex h-14 items-center border-b border-border text-lg font-semibold last:border-b-0" activeProps={{ className: "text-primary" }}>{n.l}</Link>
+          ))}
+        </nav>
+      )}
+    </header>
   );
 }
 
 export function PageHero({ eyebrow, title, img }: { eyebrow: string; title: ReactNode; img: string }) {
   return (
-    <section className="relative flex min-h-[60vh] items-end overflow-hidden">
+    <section className="relative flex min-h-[52vh] items-end overflow-hidden">
       <img src={img} alt="" className="absolute inset-0 h-full w-full object-cover" />
       <div className="hero-veil absolute inset-0" />
-      <div className="relative mx-auto w-full max-w-7xl px-6 pb-16 pt-40">
+      <div className="relative mx-auto w-full max-w-7xl px-6 pb-14 pt-24">
         <p className="animate-rise mb-4 text-xs font-bold uppercase tracking-[0.3em] text-sun">{eyebrow}</p>
         <h1 className="animate-rise max-w-4xl text-5xl font-bold leading-[1.05] text-ink-foreground md:text-7xl">{title}</h1>
       </div>
@@ -90,28 +94,46 @@ export function DonateBand() {
 }
 
 export function Footer() {
+  const link = "flex min-h-11 items-center text-foreground/85 hover:text-primary md:min-h-9";
+  const heading = "mb-2 font-sans text-base font-bold tracking-normal text-foreground";
   return (
     <footer className="bg-secondary text-secondary-foreground">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-3">
-        <div>
-          <div className="font-display text-3xl font-bold">Nice <em className="font-medium text-primary">to be</em> Nice</div>
-          <p className="mt-3 max-w-xs text-sm text-muted-foreground">Supporting education in The Gambia. Registered with the Charity Commission for England & Wales, no. 1213147.</p>
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-6 py-16 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div className="col-span-2 lg:col-span-1">
+          <img src={LOGO} alt="Nice to be Nice" width={280} height={270} loading="lazy" className="h-28 w-auto" />
+          <p className="mt-5 max-w-xs leading-relaxed text-foreground/80">Supporting education in The Gambia.</p>
+          <div className="mt-6"><Btn href={DONATE} variant="light">Donate now</Btn></div>
         </div>
-        <div className="grid grid-cols-2 gap-2 text-sm">
-          {[{ to: "/", l: "Home" } as const, ...nav].map((n) => (
-            <Link key={n.to} to={n.to} className="text-foreground/80 hover:text-primary">{n.l}</Link>
+        <nav aria-label="Explore">
+          <h2 className={heading}>Explore</h2>
+          {[{ to: "/", l: "Home" } as const, ...nav.filter((n) => n.to !== "/donate" && n.to !== "/contact")].map((n) => (
+            <Link key={n.to} to={n.to} className={link}>{n.l}</Link>
           ))}
-        </div>
-        <div className="text-sm">
-          <a href={`mailto:${EMAIL}`} className="font-bold text-primary hover:underline">{EMAIL}</a>
-          <div className="mt-4 flex flex-wrap gap-4">
+        </nav>
+        <nav aria-label="Get involved">
+          <h2 className={heading}>Get involved</h2>
+          <Link to="/donate" className={link}>Your donation</Link>
+          <a href={GOFUNDME} target="_blank" rel="noreferrer" className={link}>GoFundMe appeal</a>
+          <Link to="/contact" className={link}>Contact us</Link>
+        </nav>
+        <div className="col-span-2 lg:col-span-1">
+          <h2 className={heading}>Follow us</h2>
+          <div className="grid grid-cols-2 gap-x-6 lg:grid-cols-1">
             {socials.map(([n, h]) => (
-              <a key={n} href={h} target="_blank" rel="noreferrer" className="text-foreground/80 hover:text-primary">{n}</a>
+              <a key={n} href={h} target="_blank" rel="noreferrer" className={link}>{n}</a>
             ))}
           </div>
         </div>
       </div>
-      <div className="border-t border-foreground/10 py-5 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} Nice to be Nice CIO · <Link to="/privacy" className="hover:text-primary">Privacy notice</Link></div>
+      <div className="border-t border-foreground/15">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-6 text-sm text-foreground/75 lg:flex-row lg:items-center lg:justify-between">
+          <p>© {new Date().getFullYear()} Nice to be Nice CIO · Registered with the Charity Commission for England &amp; Wales, no. 1213147</p>
+          <p className="flex flex-wrap gap-x-5 gap-y-2">
+            <a href={`mailto:${EMAIL}`} className="font-bold text-primary hover:underline">{EMAIL}</a>
+            <Link to="/privacy" className="hover:text-primary">Privacy notice</Link>
+          </p>
+        </div>
+      </div>
       <div className="flag-stripe h-1.5" />
     </footer>
   );

@@ -51,7 +51,7 @@ function Contact() {
         <aside className="space-y-10">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">Email</p>
-            <a href={`mailto:${EMAIL}`} className="mt-3 block font-display text-2xl font-bold hover:text-primary md:text-3xl">{EMAIL}</a>
+            <a href={`mailto:${EMAIL}`} className="mt-3 block break-words font-display text-lg font-bold hover:text-primary sm:text-2xl md:text-3xl">{EMAIL}</a>
           </div>
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">Follow us</p>
