@@ -60,7 +60,7 @@ export function NewsletterSignup() {
           <h2 id="newsletter-title" className="text-4xl font-bold leading-tight md:text-5xl">
             Good news, straight from the classroom.
           </h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-primary-foreground/85">
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-primary-foreground">
             Join our supporter list for project milestones, new appeals and stories from the schools your kindness supports.
           </p>
         </div>
@@ -89,7 +89,7 @@ export function NewsletterSignup() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-accent-foreground transition-colors hover:bg-sun disabled:cursor-not-allowed disabled:opacity-60"
+                  className="rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-accent-foreground transition-colors hover:bg-sun hover:text-ink disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {status === "submitting" ? "Joining…" : "Keep me updated"}
                 </button>
@@ -105,7 +105,7 @@ export function NewsletterSignup() {
               </label>
 
               {error && <p role="alert" className="mt-4 text-sm font-medium text-destructive">{error}</p>}
-              <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                 Your email is kept private and is only used for supporter updates. Read our{" "}
                 <a href="/privacy" className="font-bold text-primary hover:underline">privacy notice</a>. To change your preference or unsubscribe, email{" "}
                 <a href={`mailto:${EMAIL}`} className="font-bold text-primary hover:underline">{EMAIL}</a>.
