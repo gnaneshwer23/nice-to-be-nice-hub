@@ -15,8 +15,16 @@ export const socials = [
 
 const nav = [
   { to: "/about", l: "About" }, { to: "/team", l: "Team" }, { to: "/supporters", l: "Supporters" },
-  { to: "/news", l: "News" }, { to: "/contact", l: "Contact" },
+  { to: "/news", l: "News" }, { href: "https://nhyfbb-c1.myshopify.com/", l: "Shop" }, { to: "/contact", l: "Contact" },
 ] as const;
+
+type NavEntry = (typeof nav)[number] | { readonly to: "/"; readonly l: "Home" };
+
+// The shop is the charity's Shopify store, so it opens there in a new tab.
+function NavItem({ item, className, activeClass = "", onClick }: { item: NavEntry; className: string; activeClass?: string; onClick?: () => void }) {
+  if ("href" in item) return <a href={item.href} target="_blank" rel="noreferrer" className={className} onClick={onClick}>{item.l}</a>;
+  return <Link to={item.to} className={className} activeProps={{ className: activeClass }} activeOptions={{ exact: item.to === "/" }} onClick={onClick}>{item.l}</Link>;
+}
 
 export function Btn({ href, children, variant = "solid" }: { href: string; children: ReactNode; variant?: "solid" | "ghost" | "light" | "outline" }) {
   const v = {
@@ -50,7 +58,7 @@ export function Header() {
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {nav.map((n) => (
-            <Link key={n.to} to={n.to} className="border-b-2 border-transparent py-2 text-[0.95rem] font-semibold text-foreground hover:text-primary" activeProps={{ className: "!border-primary !text-primary" }}>{n.l}</Link>
+            <NavItem key={n.l} item={n} className="border-b-2 border-transparent py-2 text-[0.95rem] font-semibold text-foreground hover:text-primary" activeClass="!border-primary !text-primary" />
           ))}
           <Link to={DONATE} className={`${pill} px-5 bg-accent text-accent-foreground hover:bg-ink`}>Donate</Link>
         </nav>
@@ -64,8 +72,7 @@ export function Header() {
       </div>
       <nav id="mobile-menu" hidden={!open} aria-label="Main" className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto border-t border-border bg-background px-4 pb-3 sm:px-6 lg:hidden">
         {[{ to: "/", l: "Home" } as const, ...nav].map((n) => (
-          <Link key={n.to} to={n.to} onClick={() => setOpen(false)} activeOptions={{ exact: n.to === "/" }}
-            className="flex h-14 items-center border-b border-border text-lg font-semibold last:border-b-0" activeProps={{ className: "text-primary" }}>{n.l}</Link>
+          <NavItem key={n.l} item={n} onClick={() => setOpen(false)} className="flex h-14 items-center border-b border-border text-lg font-semibold last:border-b-0" activeClass="text-primary" />
         ))}
       </nav>
     </header>
@@ -112,8 +119,8 @@ export function Footer() {
         </div>
         <nav aria-label="Explore">
           <h2 className={heading}>Explore</h2>
-          {[{ to: "/", l: "Home" } as const, ...nav.filter((n) => n.to !== "/contact")].map((n) => (
-            <Link key={n.to} to={n.to} className={link}>{n.l}</Link>
+          {[{ to: "/", l: "Home" } as const, ...nav.filter((n) => !("to" in n && n.to === "/contact"))].map((n) => (
+            <NavItem key={n.l} item={n} className={link} />
           ))}
         </nav>
         <nav aria-label="Get involved">
