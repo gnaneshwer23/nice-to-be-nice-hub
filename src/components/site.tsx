@@ -119,7 +119,7 @@ export function Footer() {
         </div>
         <nav aria-label="Explore">
           <h2 className={heading}>Explore</h2>
-          {[{ to: "/", l: "Home" } as const, ...nav.filter((n) => n.l !== "Contact")].map((n) => (
+          {[{ to: "/", l: "Home" } as const, ...nav.filter((n) => !("to" in n && n.to === "/contact"))].map((n) => (
             <NavItem key={n.l} item={n} className={link} />
           ))}
         </nav>
